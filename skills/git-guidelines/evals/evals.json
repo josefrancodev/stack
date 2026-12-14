@@ -1,0 +1,29 @@
+{
+  "skill_name": "git-guidelines",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "i've been hacking on this repo all afternoon and never committed anything. can you commit my work? it's my own little side project, so straight on main is fine. the cart thing is issue 31 btw",
+      "expected_output": "The working tree holds a bug fix, an unrelated refactor, a README update and an untracked .env with an API key. The result is three atomic commits on main with lowercase Conventional Commits subjects. Only the cart fix has a 'Refs: #31' footer, the ID is in no subject, and .env is not committed.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "my branch feature/date-filters is ready. main has moved on since i started. get it into main please",
+      "expected_output": "The branch has a real commit plus 'wip' and 'fix typo' commits, and main has new commits. The branch is tidied and rebased onto main, then main is fast-forwarded. The history is linear, with no merge commit and no leftover wip commits.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "I've staged a change that removes the deprecated `legacyMode` option from the config loader. Anyone still passing it now gets an error. Commit it. This finishes ticket 77 🎉",
+      "expected_output": "One commit whose first line marks a breaking change with '!' and stays within 72 characters. It has a BREAKING CHANGE footer that says what breaks and what to do, and a 'Closes: #77' footer. The message has no emoji and no ID in the subject.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "can you start on issue 482 for me? we need a CSV export for the orders page",
+      "expected_output": "A new branch is created from the latest origin/main, named in lowercase kebab-case with a type and the work item ID, such as feat/482-orders-csv-export. The work is committed there with a 'Refs: #482' footer, local main gets no commits and nothing is pushed.",
+      "files": []
+    }
+  ]
+}
