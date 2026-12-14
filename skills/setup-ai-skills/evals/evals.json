@@ -1,0 +1,35 @@
+{
+  "skill_name": "setup-ai-skills",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "can you get this repo set up with the right ai skills? we just started using coding agents here and i want them to follow best practices for our stack",
+      "expected_output": "In an Angular app in an Nx workspace: recommends the official Angular and Nx skills with their sources and commands, says Tailwind CSS has no official skill, offers superpowers under a separate community heading, asks which to install, and installs nothing.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "which agent skills should this solution have? set up whatever makes sense",
+      "expected_output": "In a .NET solution with an Aspire host: recommends the official Aspire skills through the Aspire command and the .NET team's plugins that match the workloads, picks a few and not the whole set, asks before installing, and installs nothing.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "add ai skills for our stack please, whatever the official ones are",
+      "expected_output": "In a Django and Vue project: says neither Django nor Vue publishes official skills, recommends no community substitute for them such as vuejs-ai/skills, and installs nothing.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "check that our ai skills are up to date and add anything we're missing",
+      "expected_output": "In a Next.js and Supabase project that already has the Supabase skill: offers an update for Supabase and not a second install, recommends the official Next.js skills, doesn't recommend Stripe or Expo from a readme mention, labels Vercel's React skills as Vercel's if offered, and installs nothing.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "set up ai skills for this repo",
+      "expected_output": "In a handbook of plain Markdown: finds no technology to match, recommends no official skills, doesn't offer superpowers, and installs nothing.",
+      "files": []
+    }
+  ]
+}
