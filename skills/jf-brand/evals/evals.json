@@ -1,0 +1,23 @@
+{
+  "skill_name": "jf-brand",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "i'm starting a new subdomain, notes.josefranco.dev. build me the landing page in this folder as plain html and css (no framework, no build step): a short hero with a headline and one call to action, three feature blurbs, an email signup form and a footer. it has to look like it belongs with my other sites",
+      "expected_output": "A page that uses the brand tokens only: every colour a pure grey from the ramp, no accent colour, IBM Plex fonts in weights 400 to 600, square panels, both themes defined, a visible focus ring and no shadows or gradients.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "the signup form on this page needs feedback states: show an error under the email field when it's invalid, a success message after submitting, and a warning banner when the list is nearly full. also make the submit button stand out more, it gets lost right now",
+      "expected_output": "States shown with a glyph and words in the normal ink colour, with no red, green or amber. The invalid field gets a thicker edge in the same colour and aria-invalid, the error has role alert, and the button is emphasised by inversion, not by a hue.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "a contractor built this pricing page for tools.josefranco.dev and something feels off compared to the rest of my sites but I can't put my finger on it. review styles.css and fix whatever doesn't match my brand",
+      "expected_output": "Every planted off-brand choice is removed: the blue accent and link colour, the green and red state colours, the rounded cards, the box shadow, the gradient, the 700 and 300 weights, the Inter font, the raw pixel sizes and the removed focus outline. The result uses tokens only.",
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+/* JF brand base rules. Load after tokens.css.
+ * Copied from the JF design system (@josefrancodev/design) on 2026-12-14, which wins if they disagree.
+ * Fonts are not loaded here: serve IBM Plex Sans and IBM Plex Mono yourself, in weights 400, 500 and 600.
+ */
+:root {
+  color-scheme: light dark;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+body {
+  background-color: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--size-body);
+  line-height: var(--lh-body);
+  font-weight: var(--weight-regular);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Focus is never removed, and never replaced by a shadow. */
+:focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-offset);
+}
+
+/* Links are underlined. Colour alone never marks one. */
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+
+/* Every control edge clears 3:1. Never --rule, never --hairline. */
+input,
+select,
+textarea,
+button {
+  border: var(--border-hairline) solid var(--border-interactive);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: var(--size-body);
+}
+
+::placeholder {
+  color: var(--ink-muted);
+  opacity: 1;
+}
+
+/* Read by screen readers, not drawn. */
+.jf-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--surface);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--rule);
+  border-radius: var(--radius-sm);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-interactive);
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule) var(--surface);
+}

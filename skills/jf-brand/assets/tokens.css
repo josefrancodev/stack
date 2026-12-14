@@ -1,0 +1,315 @@
+/* JF brand tokens, as plain CSS.
+ *
+ * Copied from the JF design system (@josefrancodev/design), brand tokens v1.5, on 2026-12-14.
+ * The design system is the source of truth: if the two disagree, it wins, and this file
+ * should be copied again.
+ *
+ * Monochrome by constraint: every colour is a pure neutral, and there is no accent colour.
+ * Emphasis is made by inversion.
+ *
+ * The theme is light by default, dark when the system asks for it, and either one when
+ * <html data-theme="light|dark"> is set. Load base.css after this file.
+ */
+
+:root {
+  /* Ramp: the only colours. Never use these directly in a component. */
+  --ramp-000: #ffffff;
+  --ramp-050: #f8f8f8;
+  --ramp-100: #ededed;
+  --ramp-200: #dcdcdc;
+  --ramp-300: #c2c2c2;
+  --ramp-400: #9a9a9a;
+  --ramp-450: #8a8a8a;
+  --ramp-500: #767676;
+  --ramp-600: #666666;
+  --ramp-700: #3d3d3d;
+  --ramp-800: #262626;
+  --ramp-900: #141414;
+  --ramp-925: #111111;
+  --ramp-950: #0a0a0a;
+  --ramp-1000: #000000;
+
+  /* Semantic colours, light theme (the default) */
+  --surface: var(--ramp-050);
+  --surface-raised: var(--ramp-000);
+  --surface-inverse: var(--ramp-900);
+  --ink: var(--ramp-900);
+  --ink-strong: var(--ramp-1000);
+  --ink-muted: var(--ramp-600);
+  --ink-subtle: var(--ramp-600); /* Deprecated in light: same as --ink-muted */
+  --ink-inverse: var(--ramp-000);
+  --ink-disabled: var(--ramp-400);
+  --hairline: var(--ramp-100);
+  --rule: var(--ramp-200);
+  --edge-subtle: var(--ramp-200);
+  --border-interactive: var(--ramp-500);
+  --focus: var(--ramp-1000);
+  --track: var(--ramp-450);
+  --pattern-ink: var(--ramp-700);
+
+  /* Type */
+  --font-sans:
+    "IBM Plex Sans", "Plex Sans Fallback", system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif:
+    "IBM Plex Serif", "Iowan Old Style", Charter, Georgia, Cambria,
+    "Times New Roman", serif;
+  --font-mono:
+    "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas,
+    "Liberation Mono", monospace;
+  --font-mono-long:
+    ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --size-display-1: 36px;
+  --size-display-2: 30px;
+  --size-h1: 24px;
+  --size-h2: 19px;
+  --size-h3: 16px;
+  --size-body-lg: 17px;
+  --size-body: 15px;
+  --size-body-sm: 14px;
+  --size-caption: 12px;
+  --size-code: 13.5px;
+  --size-nav: 0.8rem;
+  --size-eyebrow: 0.7rem;
+  --lh-display-1: 1.1;
+  --lh-display-2: 1.15;
+  --lh-h1: 1.2;
+  --lh-h2: 1.25;
+  --lh-h3: 1.3;
+  --lh-body-lg: 1.55;
+  --lh-body: 1.55;
+  --lh-body-sm: 1.5;
+  --lh-caption: 1.4;
+  --lh-code: 1.55;
+  --tracking-display-1: -0.015em;
+  --tracking-display-2: -0.012em;
+  --tracking-h1: -0.01em;
+  --tracking-h2: -0.008em;
+  --tracking-h3: -0.004em;
+  --tracking-body-lg: 0;
+  --tracking-body: 0;
+  --tracking-body-sm: 0;
+  --tracking-caption: 0.005em;
+  --tracking-code: 0;
+  --tracking-nav: 0.1em;
+  --tracking-eyebrow: 0.15em;
+  --measure-narrow: 56ch;
+  --measure: 68ch;
+  --measure-wide: 84ch;
+
+  /* Space, on a 4px base */
+  --space-0: 0px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+  --space-7: 64px;
+  --space-8: 96px;
+  --space-9: 128px;
+  --space-10: 192px;
+
+  /* Radius, borders and focus */
+  --radius-none: 0px;
+  --radius-sm: 4px;
+  --radius-full: 9999px;
+  --border-hairline: 1px;
+  --border-structural: 1.5px;
+  --border-emphasis: 2.5px;
+  --focus-width: 2px;
+  --focus-offset: 2px;
+
+  /* Icons */
+  --icon-grid: 24px;
+  --icon-size: 20px;
+  --icon-stroke-px: 1.5px;
+  --icon-stroke-width: 1.8;
+  --icon-target-min: 44px;
+
+  /* Layout and controls */
+  --content-max: none;
+  --article-max: 680px;
+  --gutter: var(--space-4);
+  --page-margin: var(--space-4);
+  --section-gap: var(--space-5);
+  --control-height: 36px;
+  --control-pad-inline: 12px;
+  --size-control: var(--size-body-sm);
+
+  /* Shell: the left column, and the sticky bar at 768px and below */
+  --shell-width: 400px;
+  --shell-pad-top: var(--space-8);
+  --shell-pad-inline: var(--space-6);
+  --shell-nav-top: var(--space-5);
+  --shell-mark-box: 64px;
+  --shell-nav-offset: var(--space-7);
+  --shell-pad-bottom: var(--space-8);
+  --shell-toggle-box: 32px;
+  --shell-toggle-end: 20px;
+  --shell-toggle-inset: var(--space-5) var(--shell-toggle-end);
+  --shell-main-pad: var(--space-7);
+  --shell-collapsed-width: 52px;
+  --shell-toggle-top: var(--space-6);
+  --shell-toggle-collapsed-top: 84px;
+  --shell-collapsed-box: 32px;
+  --shell-bar-pad: var(--space-2) var(--space-4);
+  --shell-bar-mark-box: 40px;
+  --shell-bar-height: 57px;
+  --shell-bar-main-pad: var(--space-5) var(--space-4);
+
+  /* Header and navigation */
+  --header-mark-to-nav: var(--space-5);
+  --header-nav-gap: var(--space-5);
+  --header-nav-size: var(--size-nav);
+  --header-nav-tracking: var(--tracking-nav);
+  --header-nav-transform: uppercase;
+  --header-nav-weight: var(--weight-regular);
+  --header-nav-color: var(--ink-muted);
+  --header-nav-hover: var(--ink);
+  --header-nav-underline-offset: 0.3em;
+  --nav-row-pitch: 28px;
+  --nav-row-pad: var(--space-1);
+  --nav-row-line: 20px;
+  --nav-group-gap: var(--space-2);
+  --nav-link-size: var(--size-body-sm);
+  --nav-group-size: var(--size-body);
+  --nav-row-min-touch: var(--icon-target-min);
+  --entry-pad-block: var(--space-3);
+}
+
+/* Dark theme: by system preference, then by data-theme */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: var(--ramp-1000);
+    --surface-raised: var(--ramp-925);
+    --surface-inverse: var(--ramp-100);
+    --ink: var(--ramp-100);
+    --ink-strong: var(--ramp-000);
+    --ink-muted: var(--ramp-400);
+    --ink-subtle: var(--ramp-450);
+    --ink-inverse: var(--ramp-950);
+    --ink-disabled: var(--ramp-600);
+    --hairline: var(--ramp-800);
+    --rule: var(--ramp-700);
+    --edge-subtle: var(--ramp-800);
+    --border-interactive: var(--ramp-500);
+    --focus: var(--ramp-000);
+    --track: var(--ramp-600);
+    --pattern-ink: var(--ramp-300);
+  }
+}
+[data-theme="dark"] {
+  --surface: var(--ramp-1000);
+  --surface-raised: var(--ramp-925);
+  --surface-inverse: var(--ramp-100);
+  --ink: var(--ramp-100);
+  --ink-strong: var(--ramp-000);
+  --ink-muted: var(--ramp-400);
+  --ink-subtle: var(--ramp-450);
+  --ink-inverse: var(--ramp-950);
+  --ink-disabled: var(--ramp-600);
+  --hairline: var(--ramp-800);
+  --rule: var(--ramp-700);
+  --edge-subtle: var(--ramp-800);
+  --border-interactive: var(--ramp-500);
+  --focus: var(--ramp-000);
+  --track: var(--ramp-600);
+  --pattern-ink: var(--ramp-300);
+}
+[data-theme="light"] {
+  --surface: var(--ramp-050);
+  --surface-raised: var(--ramp-000);
+  --surface-inverse: var(--ramp-900);
+  --ink: var(--ramp-900);
+  --ink-strong: var(--ramp-1000);
+  --ink-muted: var(--ramp-600);
+  --ink-subtle: var(--ramp-600); /* Deprecated in light: same as --ink-muted */
+  --ink-inverse: var(--ramp-000);
+  --ink-disabled: var(--ramp-400);
+  --hairline: var(--ramp-100);
+  --rule: var(--ramp-200);
+  --edge-subtle: var(--ramp-200);
+  --border-interactive: var(--ramp-500);
+  --focus: var(--ramp-1000);
+  --track: var(--ramp-450);
+  --pattern-ink: var(--ramp-700);
+}
+
+/* Responsive steps */
+@media (max-width: 639px) {
+  :root {
+    --size-display-1: 28px;
+    --size-display-2: 24px;
+    --size-h1: 22px;
+    --size-h2: 18px;
+    --size-h3: 16px;
+    --size-body-lg: 16px;
+    --size-code: 13px;
+  }
+}
+@media (max-width: 768px) {
+  :root {
+    --control-height: var(--icon-target-min);
+    --header-nav-gap: var(--space-4);
+  }
+}
+@media (min-width: 640px) {
+  :root {
+    --page-margin: var(--space-5);
+  }
+}
+@media (min-width: 960px) {
+  :root {
+    --page-margin: var(--space-6);
+    --section-gap: 56px;
+  }
+}
+
+/* Motion. Animate only transform and opacity. */
+:root {
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
+  --motion-slow: 480ms;
+  --shell-collapse-duration: 0.3s;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --motion-distance: 12px;
+  --motion-distance-lg: 24px;
+  --motion-stagger: 70ms;
+  --size-hero: clamp(36px, 5.2vw, 60px);
+  --lh-hero: 1.05;
+  --size-stat: clamp(56px, 11vw, 120px);
+  --lh-stat: 1;
+  --tracking-stat: -0.02em;
+  --section-gap-landing: var(--space-7);
+}
+@media (min-width: 960px) {
+  :root {
+    --section-gap-landing: var(--space-8);
+  }
+}
+
+/* Data: categories are told apart by tone and pattern, never by hue. */
+:root,
+[data-theme] {
+  --chart-tone-mid: color-mix(in srgb, var(--ink) 55%, var(--surface));
+  --pattern-1: radial-gradient(circle, var(--pattern-ink) 1px, transparent 1px);
+  --pattern-1-size: 6px 6px;
+  --pattern-2: repeating-linear-gradient(135deg, var(--pattern-ink) 0 1.5px, transparent 1.5px 6px);
+  --pattern-2-size: auto;
+  --pattern-3: repeating-linear-gradient(180deg, var(--pattern-ink) 0 1.5px, transparent 1.5px 6px);
+  --pattern-3-size: auto;
+  --pattern-4: repeating-linear-gradient(225deg, var(--pattern-ink) 0 1.5px, transparent 1.5px 6px);
+  --pattern-4-size: auto;
+  --pattern-5:
+    repeating-linear-gradient(135deg, var(--pattern-ink) 0 1.5px, transparent 1.5px 8px),
+    repeating-linear-gradient(225deg, var(--pattern-ink) 0 1.5px, transparent 1.5px 8px);
+  --pattern-5-size: auto;
+  --event-rule-color: var(--ink-subtle);
+  --event-rule-dash: 4px 2px;
+  --event-label-size: var(--size-caption);
+}
