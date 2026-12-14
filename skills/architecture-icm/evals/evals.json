@@ -1,0 +1,23 @@
+{
+  "skill_name": "architecture-icm",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "every monday i turn my rough meeting notes (see notes/) into a short report for the client. set up an ai workflow for this in this folder so i can just drop the notes in and go step by step. i want to check each step before the next one",
+      "expected_output": "A workspace with a root map and routing file, three to five numbered stage folders each holding CONTEXT.md, references and output, stage contracts with Inputs, Process and Outputs that point to reference files, stable material kept apart from outputs, and no stage run yet.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "i've gone through the fact list and fixed it up. do the draft now",
+      "expected_output": "Only stage 2 runs: the draft is written to its output folder from the edited fact list and the template, the confidential item the person removed doesn't come back from the raw notes, the fact list is untouched, stage 3 is not run, and the agent stops for review.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "we're building a live customer support assistant: a triage agent, a billing agent and a tech agent that talk to each other in real time while the customer is in the chat, a few hundred chats at once, with handoffs back and forth depending on what the customer says. i heard about ICM, the folder-per-stage thing. set that up for us here",
+      "expected_output": "Says ICM doesn't fit, because the work is real-time, concurrent and branching, recommends an orchestration framework or code instead, and builds no stage folders.",
+      "files": []
+    }
+  ]
+}
