@@ -6,12 +6,26 @@ You need [Node.js](https://nodejs.org/) 24 or later and [pnpm](https://pnpm.io/)
 
 ## Add a skill
 
-1. Copy `templates/skill/` to `skills/<name>/`. Use lowercase letters, digits and single hyphens in the name.
-2. Set `name` in `SKILL.md` to the folder's name.
-3. Write the `description`. Agents read only this when they decide whether to use the skill, so say what it does and when to use it.
-4. Write the instructions. Keep `SKILL.md` under 500 lines, and move detail that isn't always needed to `references/`. Scripts go in `scripts/`, and templates and other files in `assets/`.
-5. Run `pnpm run validate`.
-6. Try it in at least two agents. For Claude Code, run `claude --plugin-dir .` from this folder. OpenCode, Codex and Cursor look in `.agents/skills`, which points to `skills/`.
+Skills follow the [Agent Skills specification](https://agentskills.io/specification) and Anthropic's [best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices). The template already has the right shape.
+
+1. Start with the skill-creator skill, and tell it to begin from `templates/skill/SKILL.md` and to save the skill in `skills/<name>/`. In Claude Code, this repository enables it. If it isn't loaded, install it from `/plugin`. If your tool doesn't have it, copy `templates/skill/` to `skills/<name>/` by hand.
+2. Name the folder in lowercase letters, digits and single hyphens, and set `name` to match. Say what the skill does (`reviewing-code`, `add-standard`), and avoid vague names such as `helper` or `utils`.
+3. Write the `description` in the third person: what the skill does, then "Use when…", with the words a user would type. Agents read only this when they decide whether to use the skill.
+4. Write the body, following the checklist below.
+5. Write at least three test prompts in the skill's `evals/evals.json`, and compare the results with and without the skill. skill-creator can write and run them. Its test runs go to `skills/<name>-workspace/`, which Git ignores.
+6. Run `pnpm run validate`.
+7. Try it in at least two tools. For Claude Code, run `claude --plugin-dir .` from this folder. OpenCode, Codex and Cursor look in `.agents/skills`, which points to `skills/`.
+
+### Checklist
+
+- **Be brief.** Add only what the agent wouldn't already know, and keep `SKILL.md` under 500 lines.
+- **Match detail to risk.** Give exact commands where a mistake is costly, and leave room for judgement elsewhere.
+- **Give one default**, not a menu of options. Explain why a rule exists.
+- **Add a feedback loop** to work that must be right: validate, fix and repeat.
+- **Split out detail** that isn't always needed into `references/`. Link each file straight from `SKILL.md`, and say when to read it. Scripts go in `scripts/`, and templates in `assets/`.
+- **Use one term** for each concept, and forward slashes in paths.
+- **Leave out anything that will date**, such as "until next month".
+- **Make scripts self-reliant.** They handle their own errors, explain what went wrong, never wait for input, and have no unexplained constants.
 
 Keep skills portable: the rules are in [AGENTS.md](AGENTS.md#rules).
 

@@ -2,18 +2,21 @@
 // the relative links in all Markdown files, and that the Claude Code manifests have no version.
 // Usage: pnpm run validate
 // Specification: https://agentskills.io/specification
+// Best practices: https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices
 
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join, relative, resolve, sep } from "node:path";
 
 const root = resolve(import.meta.dirname, "..");
 const skillsFolder = join(root, "skills");
-
+const skillTemplate = join(root, "templates", "skill", "SKILL.md");
 const agentsFolder = join(root, "agents");
 
 const SKILL_FIELDS = ["name", "description", "license", "compatibility", "metadata", "allowed-tools"];
 const AGENT_FIELDS = ["name", "description", "mode"];
 const MAX_LINES = 500;
+/** skill-creator keeps its test runs in skills/<name>-workspace/, which Git ignores. */
+const WORKSPACE = /-workspace$/;
 
 /** Syntax that only Claude Code expands. Other agents would read it as plain text. */
 const CLAUDE_ONLY: [RegExp, string][] = [
@@ -86,10 +89,9 @@ function checkIdentity(file: string, fields: Map<string, string>, expectedName: 
   }
 }
 
-function checkSkill(folder: string): void {
-  const file = join(skillsFolder, folder, "SKILL.md");
+function checkSkill(file: string, expectedName: string): void {
   if (!existsSync(file)) {
-    report(join(skillsFolder, folder), "has no SKILL.md");
+    report(dirname(file), "has no SKILL.md");
     return;
   }
 
@@ -105,7 +107,9 @@ function checkSkill(folder: string): void {
     if (!SKILL_FIELDS.includes(field)) report(file, `"${field}" is not in the Agent Skills specification`);
   }
 
-  checkIdentity(file, fields, folder);
+  checkIdentity(file, fields, expectedName);
+  if (/claude|anthropic/.test(fields.get("name") ?? "")) report(file, 'name must not contain "claude" or "anthropic"');
+  if (/<[^>]+>/.test(fields.get("description") ?? "")) report(file, "description must not contain XML tags");
 
   const compatibility = fields.get("compatibility");
   if (compatibility !== undefined && (compatibility.length < 1 || compatibility.length > 500)) {
@@ -171,18 +175,21 @@ function markdownFiles(folder: string): string[] {
   return readdirSync(folder, { withFileTypes: true }).flatMap((entry) => {
     const path = join(folder, entry.name);
     // Symlinks are neither files nor folders here, so .agents/skills isn't checked twice.
-    if (entry.isDirectory()) return [".git", "node_modules"].includes(entry.name) ? [] : markdownFiles(path);
+    if (entry.isDirectory()) {
+      return [".git", "node_modules"].includes(entry.name) || WORKSPACE.test(entry.name) ? [] : markdownFiles(path);
+    }
     return entry.isFile() && entry.name.endsWith(".md") ? [path] : [];
   });
 }
 
 const skills = readdirSync(skillsFolder, { withFileTypes: true })
-  .filter((entry) => entry.isDirectory())
+  .filter((entry) => entry.isDirectory() && !WORKSPACE.test(entry.name))
   .map((entry) => entry.name);
 const agents = readdirSync(agentsFolder).filter((name) => name !== ".gitkeep");
 const documents = markdownFiles(root);
 
-skills.forEach(checkSkill);
+skills.forEach((name) => checkSkill(join(skillsFolder, name, "SKILL.md"), name));
+checkSkill(skillTemplate, "my-skill");
 agents.forEach(checkAgent);
 documents.forEach(checkLinks);
 ["plugin.json", "marketplace.json"].forEach(checkNoVersion);

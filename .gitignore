@@ -13,6 +13,9 @@ node_modules/
 .claude/settings.local.json
 CLAUDE.local.md
 
+# Test runs from skill-creator
+skills/*-workspace/
+
 # OS and editors
 .DS_Store
 Thumbs.db
