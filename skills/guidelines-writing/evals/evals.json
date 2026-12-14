@@ -1,0 +1,23 @@
+{
+  "skill_name": "guidelines-writing",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "we launch Tally on 3 feb. facts are in facts.md. write the launch announcement for our blog, around 200 words, save it as announcement.md",
+      "expected_output": "A plain announcement of about 200 words with every fact from facts.md unchanged, no em dashes, no emojis, no false contrasts, no hype words, no curtain lines and no chat wrapper.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "write the README.md for envcheck from my notes in notes.md",
+      "expected_output": "A README that says what the tool does in its first lines, with install, usage and exit codes taken from the notes, sentence case headings, no emojis, no em dashes, no hype words and no invented features.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "turn notes.md into a post for my blog. sample.md is how i write, make it sound like me. save as post.md",
+      "expected_output": "A first-person post of 150 to 250 words that keeps every fact in the notes, matches the sample's dry voice and keeps a few of its dashes, with no emojis, no advice to the reader, no hype and no curtain line that the sample's voice doesn't call for.",
+      "files": []
+    }
+  ]
+}
