@@ -1,0 +1,14 @@
+{
+  "name": "jfstack",
+  "description": "José Franco's personal stack of skills and agents.",
+  "owner": {
+    "name": "José Franco"
+  },
+  "plugins": [
+    {
+      "name": "jfstack",
+      "source": "./",
+      "description": "José Franco's personal stack of skills and agents."
+    }
+  ]
+}

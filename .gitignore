@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Logs
+*.log
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Personal agent settings
+.claude/settings.local.json
+CLAUDE.local.md
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.idea/

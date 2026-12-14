@@ -1,0 +1,15 @@
+{
+  "name": "jfstack",
+  "private": true,
+  "description": "José Franco's personal stack: skills, agents and instructions that work across agentic tools.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@10.29.3",
+  "scripts": {
+    "validate": "node scripts/validate.ts",
+    "link": "node scripts/link.ts"
+  }
+}

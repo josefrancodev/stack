@@ -1,0 +1,12 @@
+{
+  "name": "jfstack",
+  "description": "José Franco's personal stack of skills and agents.",
+  "author": {
+    "name": "José Franco",
+    "url": "https://josefranco.dev"
+  },
+  "homepage": "https://github.com/josefrancodev/stack",
+  "repository": "https://github.com/josefrancodev/stack",
+  "license": "MIT",
+  "keywords": ["skills", "agents-md", "personal-stack"]
+}

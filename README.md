@@ -1,0 +1,234 @@
+<div align="center">
+
+# jfstack
+
+**The skills, agents and instructions I give to my coding agents.**<br>
+Written once, in portable formats. Plug them into the tool you already use.
+
+[![CI](https://github.com/josefrancodev/stack/actions/workflows/ci.yml/badge.svg)](https://github.com/josefrancodev/stack/actions/workflows/ci.yml)
+[![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-6f42c1)](https://agentskills.io/specification)
+[![AGENTS.md](https://img.shields.io/badge/instructions-AGENTS.md-0969da)](https://agents.md/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f)](LICENSE)
+
+[Install](#install) · [What's inside](#whats-inside) · [Use it from a clone](#use-it-from-a-clone) · [Contributing](#contributing)
+
+</div>
+
+---
+
+> [!NOTE]
+> jfstack is just getting started. The structure is ready, but there are no skills or agents in it yet.
+
+## Install
+
+| Tool | How | Skills | Agents | Updates |
+| :--- | :--- | :---: | :---: | :--- |
+| [**Claude Code**](#claude-code) | Plugin | ✅ | ✅ | Automatic, once you turn them on |
+| [**Codex**](#codex) | Plugin | ✅ | – | Automatic, when Codex starts |
+| [**OpenCode**](#opencode) | `skills` CLI | ✅ | [From a clone](#use-it-from-a-clone) | One command |
+| [**Cursor and others**](#cursor-and-other-tools) | `skills` CLI | ✅ | [Cursor, from a clone](#use-it-from-a-clone) | One command |
+
+### Claude Code
+
+Run these inside Claude Code:
+
+```text
+/plugin marketplace add josefrancodev/stack
+/plugin install jfstack@jfstack
+```
+
+Skills and agents are named after the plugin, as in `/jfstack:<skill>`.
+
+<details>
+<summary><b>Update</b></summary>
+<br>
+
+For automatic updates, run `/plugin`, open the **Marketplaces** tab, select `jfstack` and turn on auto-update.
+
+To update by hand, run these in your terminal, then restart Claude Code:
+
+```bash
+claude plugin marketplace update jfstack
+claude plugin update jfstack@jfstack
+```
+
+</details>
+
+<details>
+<summary><b>Uninstall</b></summary>
+<br>
+
+```bash
+claude plugin uninstall jfstack@jfstack
+claude plugin marketplace remove jfstack
+```
+
+</details>
+
+### Codex
+
+Run these in your terminal:
+
+```bash
+codex plugin marketplace add josefrancodev/stack
+codex plugin add jfstack@jfstack
+```
+
+You get the skills. Codex needs agents in another format, so they aren't included for now.
+
+<details>
+<summary><b>Update</b></summary>
+<br>
+
+Codex checks for updates when it starts. To update straight away:
+
+```bash
+codex plugin marketplace upgrade jfstack
+```
+
+</details>
+
+<details>
+<summary><b>Uninstall</b></summary>
+<br>
+
+```bash
+codex plugin remove jfstack@jfstack
+codex plugin marketplace remove jfstack
+```
+
+</details>
+
+### OpenCode
+
+Use the [`skills` CLI](https://github.com/vercel-labs/skills):
+
+```bash
+npx skills add josefrancodev/stack --global --agent opencode
+```
+
+This installs the skills for all your projects. Leave out `--global` to install them only in the current one. For the agents too, [use a clone](#use-it-from-a-clone).
+
+<details>
+<summary><b>Update</b></summary>
+<br>
+
+```bash
+npx skills update --global --discover
+```
+
+`--discover` also adds skills that are new since you installed.
+
+</details>
+
+<details>
+<summary><b>Uninstall</b></summary>
+<br>
+
+```bash
+npx skills remove --global
+```
+
+Then choose the skills to remove.
+
+</details>
+
+### Cursor and other tools
+
+The same CLI supports [many more tools](https://github.com/vercel-labs/skills/blob/main/docs/agents.md). Change the name after `--agent`:
+
+```bash
+npx skills add josefrancodev/stack --global --agent cursor
+```
+
+> [!TIP]
+> Pick one way to install for each tool, so that it doesn't find the same skill twice. The `skills` CLI sends anonymous usage data unless you set `DISABLE_TELEMETRY=1`.
+
+## What's inside
+
+| Folder | What it holds | Format |
+| :--- | :--- | :--- |
+| [`skills/`](skills/) | How to do a task, loaded only when it's needed | [Agent Skills](https://agentskills.io/specification) |
+| [`agents/`](agents/) | Roles that work in their own context, such as a reviewer | Markdown, with only the fields that tools share |
+| [`instructions/`](instructions/AGENTS.md) | My defaults for every project | [AGENTS.md](https://agents.md/) |
+| [`templates/`](templates/) | Starting points for a new skill or agent | Markdown |
+
+<details>
+<summary><b>Repository layout</b></summary>
+<br>
+
+```text
+stack/
+├── skills/<name>/SKILL.md   # One folder per skill
+├── agents/<name>.md         # One file per agent
+├── instructions/AGENTS.md   # Defaults for every project
+├── templates/               # Starting points, never installed
+├── scripts/                 # The validator and the link script
+├── .claude-plugin/          # Plugin files, read by Claude Code and Codex
+└── .agents/skills           # Link to skills/, for agents working in this repository
+```
+
+</details>
+
+## Use it from a clone
+
+Choose this if you want to edit the skills, or want the agents in OpenCode or Cursor. It links the clone into your home folder, so every edit is live.
+
+You need [Node.js](https://nodejs.org/) 24 or later and [pnpm](https://pnpm.io/). There is nothing else to install.
+
+```bash
+git clone https://github.com/josefrancodev/stack.git
+cd stack
+pnpm run link
+```
+
+| What | Where it's linked | Who reads it |
+| :--- | :--- | :--- |
+| Skills | `~/.agents/skills` | Codex, Cursor, OpenCode |
+| Agents | `~/.config/opencode/agents` | OpenCode |
+| Agents | `~/.cursor/agents` | Cursor |
+
+Run it again when a skill or agent is added, renamed or removed. For Claude Code, install the plugin as above, with the path to the clone in place of `josefrancodev/stack`.
+
+### Add my instructions
+
+[`instructions/AGENTS.md`](instructions/AGENTS.md) holds my personal defaults, so read it before you use it:
+
+```bash
+pnpm run link --instructions
+```
+
+This also links the instructions into Claude Code, Codex and OpenCode, if you have them.
+
+> [!IMPORTANT]
+> With these instructions linked, OpenCode stops falling back to your `~/.claude/CLAUDE.md`.
+
+### Preview and undo
+
+```bash
+pnpm run link --dry-run   # Show what would change
+pnpm run link --undo      # Remove every link to this clone
+```
+
+The script never replaces or removes a file that it didn't create.
+
+<details>
+<summary><b>Cursor doesn't find the skills?</b></summary>
+<br>
+
+Some users report that Cursor doesn't read `~/.agents/skills`. Link the skill into its own folder instead:
+
+```bash
+mkdir -p ~/.cursor/skills
+ln -s "$PWD/skills/<skill>" ~/.cursor/skills/<skill>
+```
+
+</details>
+
+## Contributing
+
+This is a personal stack, but fixes are welcome, and you're free to fork it and make it yours. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to add a skill or an agent.
+
+## Licence
+
+[MIT](LICENSE) © [José Franco](https://josefranco.dev)
