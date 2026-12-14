@@ -1,5 +1,5 @@
 ---
-name: git-guidelines
+name: guidelines-git
 description: "Applies Git conventions for branches, commits and integration: short-lived feature branches in trunk-based development with lowercase kebab-case names, Conventional Commits messages with short subjects, atomic commits, and rebase-first merging that keeps history linear. Use whenever starting work on a task, creating, naming or cleaning up a branch, committing, writing or fixing a commit message, splitting changes into commits, updating a branch, rebasing, merging, squashing, handling a diverged branch or preparing a pull request, even if the user only says start on this, commit this or merge it."
 ---
 

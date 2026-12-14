@@ -25,6 +25,7 @@ Don't run `pnpm run link` without `--dry-run` unless the user asks, because it c
 
 - **Stay portable.** A skill must work in any agent. Use only the frontmatter fields in the specification, and no syntax that a single tool expands, such as `$ARGUMENTS`. Describe an action ("search the code") instead of naming one tool's command for it.
 - **Use skill-creator for skills.** To create or change a skill, use the skill-creator skill if you have it, and start from `templates/skill/SKILL.md`. Then run `pnpm run validate`. If the validator rejects something that skill-creator added, such as a Claude-only field, fix the skill and leave the validator alone.
+- **Name a skill `<topic>-<id>`.** The topic comes first, so related skills sort together: `guidelines-git`, `architecture-fsd`, `branding-jf`. Reuse an existing topic before adding one.
 - **Prefer a skill to an agent.** A skill says how to do a task. An agent says who does it, and is only worth adding when the work needs its own context, such as a review by someone who didn't write the code. Keep agents short, and put reusable know-how in skills.
 - **Keep agents portable too.** Use only `name`, `description` and `mode: subagent` in the frontmatter. Models and tool permissions differ by tool, so a limit such as "don't edit files" is a request in the prompt and isn't enforced.
 - **Keep one copy.** Support for a tool points to `skills/`, `agents/` or `instructions/`, and never duplicates them.
