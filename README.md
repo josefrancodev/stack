@@ -16,9 +16,6 @@ Written once, in portable formats. Plug them into the tool you already use.
 
 ---
 
-> [!NOTE]
-> jfstack is just getting started. The structure is ready, but there are no skills or agents in it yet.
-
 ## Install
 
 | Tool | How | Skills | Agents | Updates |

@@ -1,0 +1,29 @@
+{
+  "skill_name": "architecture-fsd",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "add a wishlist page at /wishlist. it loads the items from GET /wishlist (each has id, name and priceCents), lists them with their price and a Remove button, and shows the total at the bottom. add a test too",
+      "expected_output": "One new page slice, pages/wishlist, with its request, logic and UI in segments and an index file, registered in the app routes. No feature, entity or widget is created for code that only this page uses, and nothing is imported from another page.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "on the home page, show the customer's most recent order with its status, using the same status wording as the order history page. keep the tests passing and add one for this",
+      "expected_output": "The order type, its status wording and its request move down to an entities/order slice with an index file. Both pages import it from there, the home page does not import from the order history page, and the logic is not duplicated.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "the imports in this project have gotten messy and our architecture check keeps failing. can you clean them up? behaviour has to stay exactly the same",
+      "expected_output": "No import points to the same or a higher layer, no import from outside a slice bypasses its index file, shared no longer knows about products, and slice index files list their exports by name. The tests still pass.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "we're about to add a bunch of things to this app. don't write any code, just tell me the folder each one should live in, one line each, as `<letter>) <path>`, then a short reason:\na) a formatDate helper that nearly every screen will use\nb) the apply-coupon form, which only the checkout page shows\nc) the Product type and the price-with-tax calculation, used by the catalog page and the cart page\nd) an add-to-wishlist button with its request, shown on the product page, the search results page and the home page\ne) the site header with navigation, search box and cart badge, on every page\nf) the router configuration\ng) the HTTP client that attaches the auth token\nh) a hero banner that only the home page shows",
+      "expected_output": "a) shared/lib/date, b) pages/checkout, c) entities/product, d) features/add-to-wishlist, e) widgets/header, f) app/routes, g) shared/api, h) pages/home, not a widget.",
+      "files": []
+    }
+  ]
+}
