@@ -31,7 +31,7 @@ Run these inside Claude Code:
 
 ```text
 /plugin marketplace add josefrancodev/stack
-/plugin install jfstack@jfstack
+/plugin install jfstack@josefrancodev
 ```
 
 Skills and agents are named after the plugin, as in `/jfstack:<skill>`.
@@ -40,13 +40,13 @@ Skills and agents are named after the plugin, as in `/jfstack:<skill>`.
 <summary><b>Update</b></summary>
 <br>
 
-For automatic updates, run `/plugin`, open the **Marketplaces** tab, select `jfstack` and turn on auto-update.
+For automatic updates, run `/plugin`, open the **Marketplaces** tab, select `josefrancodev` and turn on auto-update.
 
 To update by hand, run these in your terminal, then restart Claude Code:
 
 ```bash
-claude plugin marketplace update jfstack
-claude plugin update jfstack@jfstack
+claude plugin marketplace update josefrancodev
+claude plugin update jfstack@josefrancodev
 ```
 
 </details>
@@ -56,8 +56,8 @@ claude plugin update jfstack@jfstack
 <br>
 
 ```bash
-claude plugin uninstall jfstack@jfstack
-claude plugin marketplace remove jfstack
+claude plugin uninstall jfstack@josefrancodev
+claude plugin marketplace remove josefrancodev
 ```
 
 </details>
@@ -68,7 +68,7 @@ Run these in your terminal:
 
 ```bash
 codex plugin marketplace add josefrancodev/stack
-codex plugin add jfstack@jfstack
+codex plugin add jfstack@josefrancodev
 ```
 
 You get the skills. Codex needs agents in another format, so they aren't included for now.
@@ -80,7 +80,7 @@ You get the skills. Codex needs agents in another format, so they aren't include
 Codex checks for updates when it starts. To update straight away:
 
 ```bash
-codex plugin marketplace upgrade jfstack
+codex plugin marketplace upgrade josefrancodev
 ```
 
 </details>
@@ -90,8 +90,8 @@ codex plugin marketplace upgrade jfstack
 <br>
 
 ```bash
-codex plugin remove jfstack@jfstack
-codex plugin marketplace remove jfstack
+codex plugin remove jfstack@josefrancodev
+codex plugin marketplace remove josefrancodev
 ```
 
 </details>
