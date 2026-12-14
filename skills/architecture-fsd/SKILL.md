@@ -1,6 +1,6 @@
 ---
 name: architecture-fsd
-description: "Structures client-side applications with Feature-Sliced Design: layers, slices and segments, the downward import rule, public APIs and the pages-first approach. Use whenever creating, organising, reviewing or refactoring the source tree of a frontend or client app, deciding where a component, store, request, type or helper should live, adding a page, feature, entity or widget, fixing imports between modules, or migrating a project to FSD, even if the user only asks where to put this or to add a screen, in any framework."
+description: "Structures client-side applications with Feature-Sliced Design: layers, slices, segments, the import rule and public APIs. Use when organising or reviewing a frontend's source tree, deciding where code should live, adding a page or feature, or fixing imports between modules."
 ---
 
 # Feature-Sliced Design

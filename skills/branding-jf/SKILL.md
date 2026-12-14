@@ -1,6 +1,6 @@
 ---
 name: branding-jf
-description: "Applies the JF (José Franco) brand and design system: the monochrome grey ramp and its colour tokens, IBM Plex typography, spacing, shape, themes, layout, motion and components used on josefranco.dev and every subdomain. Use whenever building, styling, restyling or reviewing any page, component, chart, email, image or other visual for a josefranco.dev site or for José Franco's personal brand, when choosing a colour, font, size, radius or spacing there, or when asked to make something look consistent with those sites, even if the user never says brand or design system."
+description: "Applies the JF (José Franco) brand and design system: monochrome colour tokens, IBM Plex type, spacing, themes and components. Use when building, styling or reviewing any page, component, chart or visual for a josefranco.dev site."
 ---
 
 # JF brand

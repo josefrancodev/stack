@@ -1,6 +1,6 @@
 ---
 name: setup-ai-skills
-description: "Sets up or updates the agent skills of a repository: inspects the codebase for its languages, frameworks, libraries and tools, recommends the official first-party skills published by those technologies' own maintainers, plus a few curated community skills that fit the kind of repository, and installs only what the user confirms. Use whenever the user asks to set up, add, install, recommend, audit or update AI skills, agent skills or coding-agent best practices for a project, asks which skills a repo should have, or is preparing a new or existing repository for work with AI agents, even if they name no technology."
+description: "Recommends and installs agent skills for a repository: official first-party skills for its technologies, plus a few curated community ones, each confirmed by the user. Use when asked to set up, add, audit or update AI skills for a project."
 ---
 
 # Set up AI skills
