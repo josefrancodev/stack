@@ -30,6 +30,8 @@ Don't swap one for a synonym. Ask what the sentence was trying to say, and say t
 | serves as, stands as, acts as | is |
 | boasts, features, offers | has |
 | a wide range of, a variety of, a plethora of | many, or name them |
+| substrate, primitive, surface, vector, wedge, nexus | name the concrete thing: the API, the table, the function |
+| paradigm, flywheel, north star, scaffolding | say what it is or does |
 
 ## Phrases that announce
 
@@ -57,7 +59,20 @@ Cut these. If the sentence has a fact in it, keep the fact.
 - "Great question", "Certainly", "Absolutely", "Of course", "Sure thing"
 - "I hope this helps", "Let me know if you'd like", "Feel free to", "Happy to help"
 - "Here is the", "Below you'll find", "As requested"
+- "You're right", "Good catch", "Great point", at the start of a reply
 - "As an AI", "As of my last update"
+
+## Filler
+
+Replace these with the short form, or cut them.
+
+- "in order to": to
+- "due to the fact that": because
+- "at this point in time": now
+- "has the ability to": can
+- "for the purpose of": for, to
+- "the fact that": cut, and rewrite the sentence
+- "basically", "actually", "really", "very", when they add nothing
 
 ## Stacked hedges
 

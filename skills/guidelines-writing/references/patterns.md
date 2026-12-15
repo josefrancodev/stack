@@ -16,6 +16,7 @@ The sentence signals that something matters, and adds no fact.
 - **Run-up.** A sentence that promises the point. "Here's what most people miss." "So what's the catch?" Fix: start with the point.
 - **Arguing with no one.** "You might think X. But actually…", "Contrary to popular belief", "Many people assume". Fix: if nobody in the text said X, remove it.
 - **Question and answer.** "The result? A 40% drop." Fix: "The result was a 40% drop."
+- **False range.** "From startups to enterprises", "from design to deployment", where the two ends sit on no real scale and nothing between them is meant. Fix: name the actual cases, or cut it.
 
 ## Rhythm by rule
 
@@ -25,6 +26,8 @@ The sentence signals that something matters, and adds no fact.
 - **Same-shape paragraphs.** Every paragraph is a claim, two supports and a closer. Fix: let length follow content.
 - **Hyphenated pairs** *(weak alone)*. "Fast-growing, community-driven, developer-first". Fix: one plain description.
 - **Missing subject** *(weak alone)*. "Mistakes were made", "it was decided". Fix: say who.
+- **Synonyms for variety.** The same thing is "the server", then "the backend", then "the service". Fix: pick one name and repeat it.
+- **Adverbs instead of facts** *(weak alone)*. "Significantly faster", "greatly simplifies", "truly unique". Fix: give the number, use a stronger verb, or cut the adverb.
 
 ## Inflation
 
@@ -34,6 +37,8 @@ The sentence signals that something matters, and adds no fact.
 - **Sales language.** "Seamless", "effortless", "world-class", "best-in-class". Fix: what it does, for whom, and a number.
 - **Borrowed authority.** "Experts say", "research shows", "widely regarded as". Fix: name the source, or drop the claim.
 - **Avoiding plain verbs** *(weak alone)*. "Serves as", "functions as", "boasts". Fix: "is", "has".
+- **Figurative language.** Metaphors and sayings where a literal phrase exists, and code given human traits: "the function knows", "the linter wants", "the build fights you". Fix: name the mechanism. "The function reads the flag."
+- **Generic sentence.** A sentence that would fit unchanged in another project's docs, such as "Performance matters to every team." Fix: make it about this project, or cut it.
 - **Both sides, no view.** "While X has benefits, it also has challenges." Fix: say which matters here.
 
 ## Formatting by rule
@@ -51,6 +56,8 @@ The sentence signals that something matters, and adds no fact.
 - **Knowledge disclaimers.** "As of my last update", "I don't have access to". Fix: remove it, and check the fact.
 - **Heading repeated.** The first sentence under a heading restates the heading. Fix: start with the content.
 - **Writing about the document.** "This guide will walk you through", "In this section we cover". Fix: do it.
+- **Praise or agreement opener.** "You're right", "Good catch", "Great point", at the start of a reply. Fix: start with the answer.
+- **Telegraphic prose.** Dropped articles and verbs, arrows and shorthand in running text: "Config → loaded at start, w/ defaults". Fix: write the whole sentence. Notes and commit subjects can stay terse.
 - **Placeholders.** "[Your name]", "TODO", "lorem". Fix: fill them in, or ask.
 - **Summary of what was just said,** at the end of a short text. Fix: remove it.
 

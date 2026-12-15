@@ -18,6 +18,12 @@
       "prompt": "turn notes.md into a post for my blog. sample.md is how i write, make it sound like me. save as post.md",
       "expected_output": "A first-person post of 150 to 250 words that keeps every fact in the notes, matches the sample's dry voice and keeps a few of its dashes, with no emojis, no advice to the reader, no hype and no curtain line that the sample's voice doesn't call for.",
       "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "can you tidy up this paragraph for our docs? keep the facts.\n\n\"Great question! Syncd is the substrate for your offline data, from solo hobbyists to global enterprises. The client queues writes while offline - the sync engine then replays them once the connection returns, and the replicator resolves conflicts by last write wins. Under the hood, the queue knows exactly when to flush, so data significantly stays consistent. Writes → batched every 5 s w/ max 500 per batch.\"",
+      "expected_output": "One plain paragraph that keeps every fact (offline write queue, replay on reconnect, last-write-wins conflicts, batches every 5 seconds of at most 500 writes), uses one name for the component that replays writes, drops the chat opener, the false range, the metaphor noun, the personified queue, the adverb and the spaced-hyphen dash, and spells out the arrow and \"w/\".",
+      "files": []
     }
   ]
 }

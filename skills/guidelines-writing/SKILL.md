@@ -19,7 +19,7 @@ If there is a writing sample, or existing text around the new text, read it firs
 
 Each rule has a wrong and a right example. Follow them in everything a person will read.
 
-**1. No em dashes.** Use a comma, a full stop, a colon or brackets. An en dash is fine in a range, such as 2024–2026. A dash can join any two thoughts, so it hides how they relate. The other marks make you say it.
+**1. No em dashes.** Use a comma, a full stop, a colon or brackets. A spaced hyphen or en dash used as a dash counts too. An en dash is fine in a range, such as 2024–2026. A dash can join any two thoughts, so it hides how they relate. The other marks make you say it. Keep brackets for a real aside, not as a dash in another form.
 
 - Wrong: The build is fast — under two seconds — and needs no setup.
 - Right: The build takes under two seconds and needs no setup.
@@ -47,17 +47,25 @@ Each rule has a wrong and a right example. Follow them in everything a person wi
 - Wrong: A powerful, seamless integration that plays a crucial role in modern workflows.
 - Right: It posts a message to Slack when a deploy fails.
 
-**7. No chat leftovers.** The reader of a document is not in a conversation with you. Leave out "Great question", "Certainly", "I hope this helps", "Let me know if", "In summary" and any sentence about the text itself ("This section explains").
+**7. No chat leftovers.** The reader of a document is not in a conversation with you. Leave out "Great question", "Certainly", "I hope this helps", "Let me know if", "In summary" and any sentence about the text itself ("This section explains"). In a reply, don't open with praise or agreement such as "You're right" or "Good catch". Start with the answer.
 
-**8. Plain formatting.** Use sentence case in headings. Use bold for a real label or a warning, never to decorate a phrase. Use straight quotes. Write a paragraph when the ideas connect, and a list only for items that are truly parallel. Don't end a section with a summary of that section.
+**8. One name per thing.** Once you call it "the cache", keep calling it "the cache". A reader takes "the store" and "the layer" in the next sentences for other things. Repeat the word.
+
+- Wrong: The worker reads the queue. The consumer then acks each job, and the processor retries failures.
+- Right: The worker reads the queue, acks each job and retries failures.
+
+**9. Plain formatting.** Use sentence case in headings. Use bold for a real label or a warning, never to decorate a phrase. Use straight quotes. Write a paragraph when the ideas connect, and a list only for items that are truly parallel. Don't end a section with a summary of that section.
 
 ## What to write instead
 
 - **Be specific.** Name the file, the number, the person, the date. If you don't have the detail, ask for it or write a simpler sentence. Never invent one.
 - **Use plain verbs.** "Is", "has" and "uses" are fine. "Serves as", "boasts" and "leverages" are not better.
 - **Name who does what.** "The script deletes the folder", not "the folder is deleted".
+- **Say it literally.** Code doesn't "know", "want" or "fight" anything, and a design is not a "flywheel" or a "north star". Name the mechanism: "the function reads the flag".
+- **Write sentences only this text could hold.** If a sentence would fit unchanged in another project's docs, it says nothing about this one. Cut it or make it specific.
 - **Say it once.** If a sentence tells the reader nothing new, cut it.
-- **Let sentence length follow the content.** Some are short. A sentence that carries a condition and its consequence can be longer. Don't force a pattern.
+- **Let sentence length follow the content.** Some are short. A sentence that carries a condition and its consequence can be longer. Don't force a pattern. If the reader has to read a sentence twice, split it.
+- **Write whole sentences.** Keep articles and verbs, and spell out arrows and shorthand such as "w/" or "impl" in prose. Notes and commit subjects can stay terse.
 - **Commit to the claim.** One "probably" is honest. "Could potentially perhaps" is noise.
 - **Keep it as long as its content.** Don't pad a short answer, and don't add an introduction or a conclusion that the text doesn't need.
 
@@ -75,7 +83,7 @@ Without a sample, match the kind of text:
 ## Before handing over
 
 - [ ] 1. Search the text for em dashes and emojis. Remove each one.
-- [ ] 2. Read it once for rules 3 to 7. Rewrite the whole sentence, don't patch the phrase: a cut hype word often leaves an empty sentence behind.
+- [ ] 2. Read it once for rules 3 to 8. Rewrite the whole sentence, don't patch the phrase: a cut hype word often leaves an empty sentence behind.
 - [ ] 3. Check that every fact, name and number you were given is still there and unchanged, and that you added none.
 - [ ] 4. Cut each sentence that tells the reader nothing new.
 - [ ] 5. Hand over the text alone. Don't describe what you avoided.
@@ -100,4 +108,4 @@ Without a sample, match the kind of text:
 - Read [references/patterns.md](references/patterns.md) when reviewing or rewriting existing text: the fuller list of tells, with examples.
 - Read [references/words.md](references/words.md) when checking word choice.
 
-The patterns here are informed by Wikipedia's "Signs of AI writing" and by the open-source humanizer skill, which goes further when a text needs a full rewrite.
+The patterns here are informed by Wikipedia's "Signs of AI writing", the open-source unslop skill and the open-source humanizer skill, which goes further when a text needs a full rewrite.
