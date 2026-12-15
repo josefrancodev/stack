@@ -1,0 +1,23 @@
+{
+  "skill_name": "setup-agents-md",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "set up an AGENTS.md for this repo. it's a small TypeScript CLI: package.json has build, test (vitest) and lint (eslint + prettier) scripts, CI runs lint and test, there's a README with install and usage, and no user interface. one thing agents keep getting wrong: they edit src/generated/schema.ts by hand, but it comes from `pnpm run codegen`",
+      "expected_output": "The agent reads the repository and proposes a draft before writing anything, with the source of each part and a list of what was left out. The draft is under 100 lines, gives the exact pnpm commands found in package.json including how to run one test, has a gotcha about src/generated/schema.ts with its reason, drops the accessibility default and the style rules that prettier and eslint enforce, has no tour of the file tree, and the file is written only after a yes.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "our CLAUDE.md has grown to about 400 lines. /init wrote most of it and people kept adding. can you sort it out? we also use codex now so it should work there too",
+      "expected_output": "The agent doesn't overwrite the file. It proposes a list of cuts, additions and rewordings with a reason for each, such as removing the codebase overview, the rules a linter enforces, duplicated README content and emphasis in capitals, and shows the line count before and after. It proposes moving the text to AGENTS.md with CLAUDE.md containing only an import of it, and waits for a yes before changing either file.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "write the agents file for our monorepo. services/ has three Go services, apps/web is Next.js, and the payments service has its own rules: no logging of card data, and every change needs a reviewer from the payments team",
+      "expected_output": "The agent proposes a short root AGENTS.md with what holds everywhere and a small nested AGENTS.md in the payments service's folder for its own rules, which adds to the root and doesn't repeat it. It tells the user that the reviewer rule and the logging rule need enforcing outside the file, such as code owners or a CI check. It asks for commands it can't find, invents none, and writes nothing before a yes.",
+      "files": []
+    }
+  ]
+}
