@@ -2,7 +2,7 @@
 
 This is a personal stack, so it reflects one person's preferences. Fixes are welcome. For anything larger, please open an issue first, or fork it and make it yours.
 
-You need [Node.js](https://nodejs.org/) 24 or later and [pnpm](https://pnpm.io/). There is nothing to install or build.
+You need [Node.js](https://nodejs.org/) 24 or later and [pnpm](https://pnpm.io/). There is nothing to install or build. To test the `setup-file-structure` skill, you also need [Python](https://www.python.org/) 3.8 or later.
 
 ## Add a skill
 

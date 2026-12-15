@@ -148,6 +148,20 @@ npx skills add josefrancodev/stack --global --agent cursor
 | [`agents/`](agents/) | Roles that work in their own context, such as a reviewer | Markdown, with only the fields that tools share |
 | [`templates/`](templates/) | Starting points for a new skill or agent | Markdown |
 
+### Skills
+
+| Skill | What it does |
+| :--- | :--- |
+| [`architecture-fsd`](skills/architecture-fsd/SKILL.md) | Structures a frontend with Feature-Sliced Design: layers, slices, segments and the import rule |
+| [`architecture-icm`](skills/architecture-icm/SKILL.md) | Structures a simple AI workflow as a folder of numbered stages that a person reviews |
+| [`branding-jf`](skills/branding-jf/SKILL.md) | Applies my brand and design system to anything built for a josefranco.dev site |
+| [`guidelines-git`](skills/guidelines-git/SKILL.md) | Applies Git conventions: trunk-based branches, Conventional Commits and rebase-first merging |
+| [`guidelines-writing`](skills/guidelines-writing/SKILL.md) | Writes plain, specific prose without the usual AI tells |
+| [`polish-open-source`](skills/polish-open-source/SKILL.md) | Audits a repository before it goes public, and proposes fixes for its README, licence and documents |
+| [`setup-agents-md`](skills/setup-agents-md/SKILL.md) | Proposes a short `AGENTS.md` from a template and from evidence in the repository |
+| [`setup-ai-skills`](skills/setup-ai-skills/SKILL.md) | Recommends and installs official agent skills for a repository's technologies |
+| [`setup-file-structure`](skills/setup-file-structure/SKILL.md) | Scaffolds a repository's folders and root files with a script, as a monorepo or a single project |
+
 <details>
 <summary><b>Repository layout</b></summary>
 <br>
@@ -169,7 +183,7 @@ stack/
 
 Choose this if you want to edit the skills, or want the agents in OpenCode or Cursor. It links the clone into your home folder, so every edit is live.
 
-You need [Node.js](https://nodejs.org/) 24 or later and [pnpm](https://pnpm.io/). There is nothing else to install.
+You need [Node.js](https://nodejs.org/) 24 or later and [pnpm](https://pnpm.io/). There is nothing else to install, except for `setup-file-structure`, which runs a script that needs [Python](https://www.python.org/) 3.8 or later.
 
 ```bash
 git clone https://github.com/josefrancodev/stack.git

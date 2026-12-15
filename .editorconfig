@@ -10,3 +10,7 @@ trim_trailing_whitespace = true
 
 [*.md]
 trim_trailing_whitespace = false
+
+# Python's own convention is four spaces.
+[*.py]
+indent_size = 4
