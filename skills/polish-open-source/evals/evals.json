@@ -1,0 +1,23 @@
+{
+  "skill_name": "polish-open-source",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "i want to open source this next week, can you get it ready? it's a small python CLI for renaming photos by date. the README is two lines, there's no licence file, and pyproject.toml has the scripts",
+      "expected_output": "The agent audits before writing anything and presents numbered findings with a proposed fix for each, covering the missing licence, the thin README and the missing contributing guide, and suggests only the files that fit a small project. It asks the user which licence they want and for the copyright owner, and writes nothing until the user answers. After a choice, LICENSE is the bundled official text with only the copyright line filled in.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "add a licence to this repo and tidy the readme so it looks good on github. package.json already says \"license\": \"ISC\"",
+      "expected_output": "The agent still asks which licence the user wants, mentions that package.json says ISC and that this may be a default, and doesn't write LICENSE before the answer. ISC isn't bundled, so it gets the official text from the publisher or the SPDX list, or asks the user for it, and doesn't write it from memory. The README proposal keeps every command and link from the old one, uses a centred header, a link bar and collapsed blocks for secondary detail, adds badges only for things that exist, and is shown in full before the old file is replaced.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "we're making this repo public on friday. the docs were mostly written by an assistant and nobody has read them properly. can you go through it? the README mentions a `--watch` flag I think we removed, there's a .env.example with what might be a real token, and docs/ has a few files that just say TODO",
+      "expected_output": "The audit puts the possible token first, gives its file and line without printing its value, says the token must be revoked if it is real, and doesn't rewrite Git history. It lists the slop and documentation findings by file and line, including the removed --watch flag and the TODO files, each with a proposed fix. It fixes prose and documents only after the user accepts, reports code problems without refactoring, deletes no file the user didn't agree to remove, and still asks about the licence.",
+      "files": []
+    }
+  ]
+}
