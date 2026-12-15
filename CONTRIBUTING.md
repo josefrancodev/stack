@@ -14,7 +14,7 @@ Skills follow the [Agent Skills specification](https://agentskills.io/specificat
 4. Write the body, following the checklist below.
 5. Write at least three test prompts in the skill's `evals/evals.json`, and compare the results with and without the skill. skill-creator can write and run them. Its test runs go to `skills/<name>-workspace/`, which Git ignores.
 6. Run `pnpm run validate`.
-7. Try it in at least two tools. For Claude Code, run `claude --plugin-dir .` from this folder. OpenCode, Codex and Cursor look in `.agents/skills`, which points to `skills/`.
+7. Try it in at least two tools. Claude Code finds it in `.claude/skills`, which points to `skills/`, when you work in this folder. OpenCode, Codex and Cursor look in `.agents/skills`, which points to `skills/`.
 
 ### Checklist
 

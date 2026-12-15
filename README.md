@@ -162,7 +162,8 @@ stack/
 ├── templates/               # Starting points, never installed
 ├── scripts/                 # The validator and the link script
 ├── .claude-plugin/          # Plugin files, read by Claude Code and Codex
-└── .agents/skills           # Link to skills/, for agents working in this repository
+├── .claude/skills, agents   # Links to skills/ and agents/, for Claude Code working in this repository
+└── .agents/skills           # Link to skills/, for other agents working in this repository
 ```
 
 </details>

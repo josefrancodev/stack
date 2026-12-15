@@ -10,6 +10,7 @@ José Franco's personal stack: skills, agents and instructions, written once in 
 - `templates/`: the starting points for a new skill or agent. They are never installed.
 - `.claude-plugin/`: makes the repository a plugin, and the marketplace that lists it. Codex reads the same files, so it needs none of its own.
 - `.claude/settings.json`: enables the skill-creator plugin for this repository in Claude Code.
+- `.claude/skills` and `.claude/agents`: symlinks to `skills/` and `agents/`, so Claude Code uses them while working here.
 - `.agents/skills`: a symlink to `skills/`, so agents find the skills while working here.
 - `scripts/`: TypeScript that Node runs directly, with no dependencies and no build step.
 
