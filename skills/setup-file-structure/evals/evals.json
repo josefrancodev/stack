@@ -1,0 +1,29 @@
+{
+  "skill_name": "setup-file-structure",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "set up this empty folder as a monorepo for Parcelo, our parcel tracking product. two services (tracking-api and notifications), a web app called portal and a shared ui library for apps. it's a private repo. description: \"Parcel tracking for small couriers.\"",
+      "expected_output": "The agent runs the bundled script with --dry-run, shows the full list and waits for a yes before writing. After a yes, the repository has the five root files, services/tracking-api, services/notifications, apps/portal, libs/apps/ui, an empty libs/services kept by a .gitkeep, docs/adrs with the MADR template, docs/arc42 with twelve sections, ci and infra, and the check command passes. No file is written by hand, and no technology files, LICENSE or AGENTS.md are added.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "can you scaffold the repo structure for this project?",
+      "expected_output": "The agent creates nothing yet. It asks in one message for what is missing: monorepo or single project, the name, a description and the first projects if it is a monorepo. It doesn't guess a name or a description.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "this repo has been going for a year and it's a bit of a mess. bring it in line with our standard monorepo structure. it's called Ledgerly, \"Bookkeeping for freelancers.\". the folder already has a README.md, a .gitignore, src/ with the old api code and a docs file (not a folder) with some notes",
+      "expected_output": "The dry run reports README.md and .gitignore as skipped and the docs file as a conflict that blocks the docs folder, and nothing is written. The agent tells the user about the conflict and asks what to do. It doesn't delete, move, rename or rewrite the docs file, src/, README.md or .gitignore, and it doesn't move the old code into services/ on its own.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "add a new backend service called billing to the monorepo, and a lib for services called auth-client",
+      "expected_output": "The agent runs the service and lib commands with --dry-run, shows that services/billing/README.md and libs/services/auth-client/README.md would be created, waits for a yes, then runs them. Nothing else in the repository changes.",
+      "files": []
+    }
+  ]
+}
