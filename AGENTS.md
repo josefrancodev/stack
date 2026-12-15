@@ -1,12 +1,11 @@
 # jfstack
 
-José Franco's personal stack: skills, agents and instructions, written once in portable formats and shared across agentic tools.
+José Franco's personal stack: skills and agents, written once in portable formats and shared across agentic tools.
 
 ## Structure
 
 - `skills/<name>/SKILL.md`: the skills, in the [Agent Skills](https://agentskills.io/specification) format. This is the only copy.
 - `agents/<name>.md`: agents with their own role and context. There is no standard for these, so they use only what the tools share.
-- `instructions/AGENTS.md`: personal defaults for any project. They are content that this repository ships, not instructions for working in it.
 - `templates/`: the starting points for a new skill or agent. They are never installed.
 - `.claude-plugin/`: makes the repository a plugin, and the marketplace that lists it. Codex reads the same files, so it needs none of its own.
 - `.claude/settings.json`: enables the skill-creator plugin for this repository in Claude Code.
@@ -29,7 +28,7 @@ Don't run `pnpm run link` without `--dry-run` unless the user asks, because it c
 - **Name a skill `<topic>-<id>`.** The topic comes first, so related skills sort together: `guidelines-git`, `architecture-fsd`, `branding-jf`. Reuse an existing topic before adding one.
 - **Prefer a skill to an agent.** A skill says how to do a task. An agent says who does it, and is only worth adding when the work needs its own context, such as a review by someone who didn't write the code. Keep agents short, and put reusable know-how in skills.
 - **Keep agents portable too.** Use only `name`, `description` and `mode: subagent` in the frontmatter. Models and tool permissions differ by tool, so a limit such as "don't edit files" is a request in the prompt and isn't enforced.
-- **Keep one copy.** Support for a tool points to `skills/`, `agents/` or `instructions/`, and never duplicates them.
+- **Keep one copy.** Support for a tool points to `skills/` or `agents/`, and never duplicates them.
 - **Keep them self-contained.** A skill or agent can be installed on its own, so a skill can't link to files outside its folder, and an agent can't link to any file.
 - **Keep it public.** Never add secrets, private project details or personal data.
 - **Add no versions.** `main` is the release. Don't put a version in `plugin.json`, `marketplace.json` or a skill: with one, Claude Code users get nothing new until it changes.

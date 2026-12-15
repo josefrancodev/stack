@@ -1,7 +1,7 @@
 {
   "name": "jfstack",
   "private": true,
-  "description": "José Franco's personal stack: skills, agents and instructions that work across agentic tools.",
+  "description": "José Franco's personal stack: skills and agents that work across agentic tools.",
   "license": "MIT",
   "type": "module",
   "engines": {

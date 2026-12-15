@@ -2,12 +2,11 @@
 
 # jfstack
 
-**The skills, agents and instructions I give to my coding agents.**<br>
+**The skills and agents I give to my coding agents.**<br>
 Written once, in portable formats. Plug them into the tool you already use.
 
 [![CI](https://github.com/josefrancodev/stack/actions/workflows/ci.yml/badge.svg)](https://github.com/josefrancodev/stack/actions/workflows/ci.yml)
 [![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-6f42c1)](https://agentskills.io/specification)
-[![AGENTS.md](https://img.shields.io/badge/instructions-AGENTS.md-0969da)](https://agents.md/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f)](LICENSE)
 
 [Install](#install) · [What's inside](#whats-inside) · [Use it from a clone](#use-it-from-a-clone) · [Contributing](#contributing)
@@ -147,7 +146,6 @@ npx skills add josefrancodev/stack --global --agent cursor
 | :--- | :--- | :--- |
 | [`skills/`](skills/) | How to do a task, loaded only when it's needed | [Agent Skills](https://agentskills.io/specification) |
 | [`agents/`](agents/) | Roles that work in their own context, such as a reviewer | Markdown, with only the fields that tools share |
-| [`instructions/`](instructions/AGENTS.md) | My defaults for every project | [AGENTS.md](https://agents.md/) |
 | [`templates/`](templates/) | Starting points for a new skill or agent | Markdown |
 
 <details>
@@ -158,7 +156,6 @@ npx skills add josefrancodev/stack --global --agent cursor
 stack/
 ├── skills/<name>/SKILL.md   # One folder per skill
 ├── agents/<name>.md         # One file per agent
-├── instructions/AGENTS.md   # Defaults for every project
 ├── templates/               # Starting points, never installed
 ├── scripts/                 # The validator and the link script
 ├── .claude-plugin/          # Plugin files, read by Claude Code and Codex
@@ -187,19 +184,6 @@ pnpm run link
 | Agents | `~/.cursor/agents` | Cursor |
 
 Run it again when a skill or agent is added, renamed or removed. For Claude Code, install the plugin as above, with the path to the clone in place of `josefrancodev/stack`.
-
-### Add my instructions
-
-[`instructions/AGENTS.md`](instructions/AGENTS.md) holds my personal defaults, so read it before you use it:
-
-```bash
-pnpm run link --instructions
-```
-
-This also links the instructions into Claude Code, Codex and OpenCode, if you have them.
-
-> [!IMPORTANT]
-> With these instructions linked, OpenCode stops falling back to your `~/.claude/CLAUDE.md`.
 
 ### Preview and undo
 

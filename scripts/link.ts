@@ -1,5 +1,5 @@
-// Links the skills and agents, and optionally the instructions, into the home folder.
-// Usage: pnpm run link [--instructions] [--dry-run] [--undo]
+// Links the skills and agents into the home folder.
+// Usage: pnpm run link [--dry-run] [--undo]
 
 import { existsSync, lstatSync, mkdirSync, readdirSync, readlinkSync, symlinkSync, unlinkSync } from "node:fs";
 import { homedir } from "node:os";
@@ -9,7 +9,6 @@ import { parseArgs } from "node:util";
 const root = resolve(import.meta.dirname, "..");
 const skillsSource = join(root, "skills");
 const agentsSource = join(root, "agents");
-const instructionsSource = join(root, "instructions", "AGENTS.md");
 
 const home = homedir();
 const skillsTarget = join(home, ".agents", "skills");
@@ -19,19 +18,9 @@ const agentTargets = [
   { tool: "Cursor", folder: join(home, ".cursor") },
 ].map((target) => ({ ...target, path: join(target.folder, "agents") }));
 const linkFolders = [skillsTarget, ...agentTargets.map(({ path }) => path)];
-const instructionTargets = [
-  { tool: "Claude Code", folder: join(home, ".claude"), path: join(home, ".claude", "rules", "jfstack.md") },
-  { tool: "Codex", folder: join(home, ".codex"), path: join(home, ".codex", "AGENTS.md") },
-  {
-    tool: "OpenCode",
-    folder: join(home, ".config", "opencode"),
-    path: join(home, ".config", "opencode", "AGENTS.md"),
-  },
-];
 
 const { values: options } = parseArgs({
   options: {
-    instructions: { type: "boolean", default: false },
     "dry-run": { type: "boolean", default: false },
     undo: { type: "boolean", default: false },
   },
@@ -91,10 +80,6 @@ function skip(tool: string, folder: string): void {
 
 if (options.undo) {
   linkFolders.flatMap(ourLinksIn).forEach(unlink);
-  instructionTargets
-    .map(({ path }) => path)
-    .filter(isOurs)
-    .forEach(unlink);
 } else {
   // Links to skills and agents that have since been renamed or removed.
   linkFolders
@@ -112,13 +97,6 @@ if (options.undo) {
     for (const { tool, folder, path } of agentTargets) {
       if (!existsSync(folder)) skip(tool, folder);
       else for (const name of agents) link(join(agentsSource, name), join(path, name));
-    }
-  }
-
-  if (options.instructions) {
-    for (const { tool, folder, path } of instructionTargets) {
-      if (existsSync(folder)) link(instructionsSource, path);
-      else skip(tool, folder);
     }
   }
 }
