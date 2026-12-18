@@ -162,6 +162,12 @@ npx skills add josefrancodev/stack --global --agent cursor
 | [`setup-ai-skills`](skills/setup-ai-skills/SKILL.md) | Recommends and installs official agent skills for a repository's technologies |
 | [`setup-file-structure`](skills/setup-file-structure/SKILL.md) | Scaffolds a repository's folders and root files with a script, as a monorepo or a single project |
 
+### Agents
+
+| Agent | What it does |
+| :--- | :--- |
+| [`reviewer`](agents/reviewer.md) | Reviews the current changes, or the whole codebase, against the repository's own rules, and returns prioritised findings to choose from |
+
 <details>
 <summary><b>Repository layout</b></summary>
 <br>
