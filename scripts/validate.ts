@@ -13,6 +13,11 @@ const skillTemplate = join(root, "templates", "skill", "SKILL.md");
 const agentsFolder = join(root, "agents");
 
 const SKILL_FIELDS = ["name", "description", "license", "compatibility", "metadata", "allowed-tools"];
+/**
+ * Fields outside the specification that one tool reads and the others ignore, so they are safe to keep.
+ * `disable-model-invocation` stops Claude Code from using a skill unless the user asks for it by name.
+ */
+const SKILL_TOOL_FIELDS = ["disable-model-invocation"];
 const AGENT_FIELDS = ["name", "description", "mode"];
 const MAX_LINES = 500;
 /** skill-creator keeps its test runs in skills/<name>-workspace/, which Git ignores. */
@@ -104,7 +109,9 @@ function checkSkill(file: string, expectedName: string): void {
   if (!fields) return;
 
   for (const field of fields.keys()) {
-    if (!SKILL_FIELDS.includes(field)) report(file, `"${field}" is not in the Agent Skills specification`);
+    if (!SKILL_FIELDS.includes(field) && !SKILL_TOOL_FIELDS.includes(field)) {
+      report(file, `"${field}" is not in the Agent Skills specification`);
+    }
   }
 
   checkIdentity(file, fields, expectedName);

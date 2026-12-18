@@ -158,6 +158,7 @@ npx skills add josefrancodev/stack --global --agent cursor
 | [`guidelines-git`](skills/guidelines-git/SKILL.md) | Applies Git conventions: trunk-based branches, Conventional Commits and rebase-first merging |
 | [`guidelines-writing`](skills/guidelines-writing/SKILL.md) | Writes plain, specific prose without the usual AI tells |
 | [`polish-open-source`](skills/polish-open-source/SKILL.md) | Audits a repository before it goes public, and proposes fixes for its README, licence and documents |
+| [`r-u-serious`](skills/r-u-serious/SKILL.md) | Makes an agent that has gone off the rails stop, retrace its steps and propose the simplest fix. Only you can call it |
 | [`setup-agents-md`](skills/setup-agents-md/SKILL.md) | Proposes a short `AGENTS.md` from a template and from evidence in the repository |
 | [`setup-ai-skills`](skills/setup-ai-skills/SKILL.md) | Recommends and installs official agent skills for a repository's technologies |
 | [`setup-file-structure`](skills/setup-file-structure/SKILL.md) | Scaffolds a repository's folders and root files with a script, as a monorepo or a single project |
