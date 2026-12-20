@@ -16,8 +16,9 @@ const SKILL_FIELDS = ["name", "description", "license", "compatibility", "metada
 /**
  * Fields outside the specification that one tool reads and the others ignore, so they are safe to keep.
  * `disable-model-invocation` stops Claude Code from using a skill unless the user asks for it by name.
+ * `user-invocable: false` hides a skill from Claude Code's command menu, while the agent can still load it.
  */
-const SKILL_TOOL_FIELDS = ["disable-model-invocation"];
+const SKILL_TOOL_FIELDS = ["disable-model-invocation", "user-invocable"];
 const AGENT_FIELDS = ["name", "description", "mode"];
 const MAX_LINES = 500;
 /** skill-creator keeps its test runs in skills/<name>-workspace/, which Git ignores. */
