@@ -154,7 +154,9 @@ npx skills add josefrancodev/stack --global --agent cursor
 | :--- | :--- |
 | [`architecture-fsd`](skills/architecture-fsd/SKILL.md) | Structures a frontend with Feature-Sliced Design: layers, slices, segments and the import rule |
 | [`architecture-icm`](skills/architecture-icm/SKILL.md) | Structures a simple AI workflow as a folder of numbered stages that a person reviews |
+| [`ask`](skills/ask/SKILL.md) | Answers a question about the code from what the repository shows, and changes nothing. Only you can call it |
 | [`branding-jf`](skills/branding-jf/SKILL.md) | Applies my brand and design system to anything built for a josefranco.dev site |
+| [`do`](skills/do/SKILL.md) | Carries out a piece of work as one flow: reads the rules, plans, routes each part, verifies and reports. Only you can call it |
 | [`guidelines`](skills/guidelines/SKILL.md) | Indexes the guidelines, the consistent practices, and says which `guidelines-*` skill to load for the work |
 | [`guidelines-ai-skills`](skills/guidelines-ai-skills/SKILL.md) | Applies the guidelines for choosing and installing agent skills: official ones for a repository's technologies first, each confirmed by you |
 | [`guidelines-code`](skills/guidelines-code/SKILL.md) | Applies coding guidelines that hold in any language, one file per guideline, and says which to read for the code in hand |

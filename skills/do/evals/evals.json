@@ -1,0 +1,23 @@
+{
+  "skill_name": "do",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "the total in the cart is wrong when a discount code is applied twice. fix it",
+      "expected_output": "The run loads the rules, guidelines and principles skills if they are installed, states a goal and a check, and routes the work as a defect. The fault is reproduced and pinned with a failing test before the fix. The fix is minimal, the project's checks are run, and the final report gives the outcome, the files changed and the check results. Nothing is committed.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "add a --json flag to the report command, and while you're there the report module is a mess, clean it up",
+      "expected_output": "The plan splits the request into a refactor part and a feature part, and does not mix them in one change. The refactor keeps behaviour the same and is verified before the feature starts. The report lists both parts and how each was verified.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "how does the link script decide what to link, and can you make it skip templates?",
+      "expected_output": "The question is routed to an explanation with file and line references, and the change is routed separately. If the script already skips templates, the run says so and changes nothing instead of inventing work. The report separates the answer from any change.",
+      "files": []
+    }
+  ]
+}

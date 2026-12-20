@@ -1,0 +1,23 @@
+{
+  "skill_name": "ask",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "why does the validate script skip folders ending in -workspace?",
+      "expected_output": "The answer comes first and points to the file and line that settle it. Checked facts and guesses are kept apart. No file is created, edited or deleted.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "is the retry logic in the upload client broken? uploads over 50mb seem to fail",
+      "expected_output": "The answer says what the code does, with file and line references, and says plainly if a defect is likely. It proposes no patch as applied work and changes nothing: it stops and leaves the decision to the user.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "who decided we should use pnpm here and when?",
+      "expected_output": "The answer uses the history and the docs. Where the repository does not record the reason, it says so and lists what it looked at, instead of inventing one.",
+      "files": []
+    }
+  ]
+}
