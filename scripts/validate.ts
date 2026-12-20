@@ -26,6 +26,8 @@ const MAX_LINES = 500;
 const MIN_EVALS = 3;
 /** skill-creator keeps its test runs in skills/<name>-workspace/, which Git ignores. */
 const WORKSPACE = /-workspace$/;
+/** Claude Code keeps a subagent's copy of the repository here, which Git ignores. */
+const WORKTREES = join(root, ".claude", "worktrees");
 
 /** Syntax that only Claude Code expands. Other agents would read it as plain text. */
 const CLAUDE_ONLY: [RegExp, string][] = [
@@ -216,7 +218,8 @@ function markdownFiles(folder: string): string[] {
     const path = join(folder, entry.name);
     // Symlinks are neither files nor folders here, so .agents/skills isn't checked twice.
     if (entry.isDirectory()) {
-      return [".git", "node_modules"].includes(entry.name) || WORKSPACE.test(entry.name) ? [] : markdownFiles(path);
+      const skipped = [".git", "node_modules"].includes(entry.name) || WORKSPACE.test(entry.name) || path === WORKTREES;
+      return skipped ? [] : markdownFiles(path);
     }
     return entry.isFile() && entry.name.endsWith(".md") ? [path] : [];
   });

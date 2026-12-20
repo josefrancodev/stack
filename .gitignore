@@ -16,6 +16,9 @@ CLAUDE.local.md
 # Test runs from skill-creator
 skills/*-workspace/
 
+# Subagent worktrees from Claude Code
+.claude/worktrees/
+
 # OS and editors
 .DS_Store
 Thumbs.db
