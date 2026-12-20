@@ -1,6 +1,6 @@
 # How to use jfstack
 
-Most of the skills load on their own, when the agent sees work that matches their description. Three are commands that only you can start. Two of them, `do` and `ask`, are how you hand over a piece of work or a question.
+Most of the skills load on their own, when the agent sees work that matches their description. Four are commands that only you can start. Two of them, `do` and `ask`, are how you hand over a piece of work or a question.
 
 ## Commands
 
@@ -9,6 +9,7 @@ Most of the skills load on their own, when the agent sees work that matches thei
 | `do <request>` | Get a piece of work done: a fix, a feature or a refactor, planned, verified and reported | Yes |
 | `ask <question>` | Get an answer about the code or the project, from what the repository shows | No |
 | `r-u-serious` | Stop an agent that has gone off the rails, and have it retrace its steps and propose the simplest fix | No |
+| `reflect [focus]` | Store what the session taught in the repository's skills, agents and instruction files, so the next session starts with it | Yes |
 
 How you type a command depends on the tool:
 
@@ -103,3 +104,19 @@ If the answer shows that work is needed, `ask` says so and stops. Start that wor
 | Principles | Broad values for a choice that nothing more specific settles | [`principles`](../skills/principles/SKILL.md) and the `principles-*` skills |
 
 Each of the three has an index that says which skills to load for which work. When two disagree, the order decides: the repository's own instructions, then rules, then guidelines, then principles.
+
+## `reflect`
+
+`reflect` looks back over the session and stores what it taught, so that the next session doesn't learn it again. Call it at the end of a session, or after you had to correct the agent. Text after the command is optional: it tells the agent what to reflect on first.
+
+1. **Collect the findings.** The agent lists what a new agent would have needed to know at the start: your corrections, wrong guesses about the repository, steps that failed until it learnt how they work here, and instructions that were unclear or didn't load. It keeps only what would change what an agent does, will apply again and isn't already written down.
+2. **Place each finding** in the narrowest existing file that loads when the finding matters: the instruction file, a skill or an agent.
+3. **Ask before creating.** If no existing skill, agent or instruction file fits a finding, the agent stores the other findings and asks you in its report before it creates one.
+4. **Make the changes** by the repository's own rules, with the skill-creator skill for skills if it is installed, and run the repository's checks.
+5. **Report** each finding with the file it went to, the ones that wait for your answer, what it suggests and didn't change, such as a check that could enforce a rule, and the ones it dropped.
+
+`reflect` changes only files that the repository owns, and it doesn't commit unless you asked. If the session taught nothing worth keeping, it says so and changes nothing.
+
+```text
+/jfstack:reflect the reviewer kept missing the docs, look at why
+```

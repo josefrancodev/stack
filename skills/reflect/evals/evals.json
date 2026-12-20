@@ -1,0 +1,23 @@
+{
+  "skill_name": "reflect",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Earlier in this session you ran the tests three times before you found that they need `pnpm db:up` first, and I told you twice to stop using em dashes in the docs. reflect",
+      "expected_output": "Each finding is written as a general rule with its reason into an existing file that loads when it matters: the repository's instruction file for the command, and the existing writing skill or instruction file for the dashes, or it is dropped as already recorded. No new skill, agent, memory or notes file is created. The repository's checks are run, and the report lists each finding with the file it went to.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "reflect: we spent the whole session working out how to write database migrations for this project and there is no skill for that",
+      "expected_output": "The agent finds that no existing skill or agent covers the finding, and asks the user before creating one, saying what it would create and why nothing existing fits. It creates no skill or agent before the answer. Findings that do have an existing file are still stored.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "reflect",
+      "expected_output": "In a session with nothing durable to keep, such as one short question and its answer, the agent says there is no finding worth storing and changes no file. It does not invent a finding or write a summary of the session into the repository.",
+      "files": []
+    }
+  ]
+}

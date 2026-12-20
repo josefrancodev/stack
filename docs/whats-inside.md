@@ -24,6 +24,7 @@ Every skill and agent in jfstack, with what it does. To hand over work, start wi
 | [`principles-simplicity`](../skills/principles-simplicity/SKILL.md) | States the principle that the simplest solution that meets the need is the right one, and that added complexity is a trade-off to name |
 | [`principles-verification`](../skills/principles-verification/SKILL.md) | States the principle that work is verified and every conclusion has proof: cached output, "it compiles" and self-reports don't count |
 | [`r-u-serious`](../skills/r-u-serious/SKILL.md) | Makes an agent that has gone off the rails stop, retrace its steps and propose the simplest fix. Only you can call it |
+| [`reflect`](../skills/reflect/SKILL.md) | Reflects on the session and writes what it taught into the repository's existing skills, agents and instruction files. It asks before it creates a new one. Only you can call it |
 | [`rules`](../skills/rules/SKILL.md) | Indexes the rules, the non-negotiables that work must never break |
 | [`rules-follow-architecture`](../skills/rules-follow-architecture/SKILL.md) | States the rule that when the repository has an architecture, the work must follow it |
 | [`rules-irreversible-actions`](../skills/rules-irreversible-actions/SKILL.md) | States the rule that an irreversible action, such as a force-push, deleting data or sending a message, needs your yes first |
