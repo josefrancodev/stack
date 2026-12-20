@@ -44,7 +44,7 @@ stack/
 ├── skills/<name>/SKILL.md   # One folder per skill
 ├── agents/<name>.md         # One file per agent
 ├── templates/               # Starting points, never installed
-├── docs/                    # How to use the commands, and the list of skills and agents
+├── docs/                    # How to install, how to use the commands, and the list of skills and agents
 ├── scripts/                 # The validator and the link script
 ├── .claude-plugin/          # Plugin files, read by Claude Code and Codex
 ├── .claude/skills, agents   # Links to skills/ and agents/, for Claude Code working in this repository

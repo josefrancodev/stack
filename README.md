@@ -9,7 +9,8 @@ Written once, in portable formats. Plug them into the tool you already use.
 [![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-6f42c1)](https://agentskills.io/specification)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f)](LICENSE)
 
-[Install](#install) · [How to use](docs/how-to-use.md) · [What's inside](#whats-inside) · [Use it from a clone](#use-it-from-a-clone) · [Contributing](#contributing)
+
+[Install](#install) · [How to use](#how-to-use) · [What's inside](#whats-inside) · [Contributing](#contributing)
 
 </div>
 
@@ -20,9 +21,9 @@ Written once, in portable formats. Plug them into the tool you already use.
 | Tool | How | Skills | Agents | Updates |
 | :--- | :--- | :---: | :---: | :--- |
 | [**Claude Code**](#claude-code) | Plugin | ✅ | ✅ | Automatic, once you turn them on |
-| [**Codex**](#codex) | Plugin | ✅ | – | Automatic, when Codex starts |
-| [**OpenCode**](#opencode) | `skills` CLI | ✅ | [From a clone](#use-it-from-a-clone) | One command |
-| [**Cursor and others**](#cursor-and-other-tools) | `skills` CLI | ✅ | [Cursor, from a clone](#use-it-from-a-clone) | One command |
+| [**Codex**](docs/install.md#codex) | Plugin | ✅ | – | Automatic, when Codex starts |
+| [**OpenCode**](docs/install.md#opencode) | `skills` CLI | ✅ | [From a clone](docs/install.md#from-a-clone) | One command |
+| [**Cursor and others**](docs/install.md#cursor-and-other-tools) | `skills` CLI | ✅ | [Cursor, from a clone](docs/install.md#from-a-clone) | One command |
 
 ### Claude Code
 
@@ -61,84 +62,20 @@ claude plugin marketplace remove josefrancodev
 
 </details>
 
-### Codex
+### Other tools
 
-Run these in your terminal:
+[docs/install.md](docs/install.md) has the commands for Codex, OpenCode, Cursor and the other tools. It also explains how to use jfstack [from a clone](docs/install.md#from-a-clone), if you want to edit the skills.
 
-```bash
-codex plugin marketplace add josefrancodev/stack
-codex plugin add jfstack@josefrancodev
+## How to use
+
+Most skills load on their own, when the agent sees work that matches them. To hand over a piece of work or a question, start with the `do` and `ask` commands:
+
+```text
+/jfstack:do add a date filter to the orders list
+/jfstack:ask why do we debounce the search box twice?
 ```
 
-You get the skills. Codex needs agents in another format, so they aren't included for now.
-
-<details>
-<summary><b>Update</b></summary>
-<br>
-
-Codex checks for updates when it starts. To update straight away:
-
-```bash
-codex plugin marketplace upgrade josefrancodev
-```
-
-</details>
-
-<details>
-<summary><b>Uninstall</b></summary>
-<br>
-
-```bash
-codex plugin remove jfstack@josefrancodev
-codex plugin marketplace remove josefrancodev
-```
-
-</details>
-
-### OpenCode
-
-Use the [`skills` CLI](https://github.com/vercel-labs/skills):
-
-```bash
-npx skills add josefrancodev/stack --global --agent opencode
-```
-
-This installs the skills for all your projects. Leave out `--global` to install them only in the current one. For the agents too, [use a clone](#use-it-from-a-clone).
-
-<details>
-<summary><b>Update</b></summary>
-<br>
-
-```bash
-npx skills update --global --discover
-```
-
-`--discover` also adds skills that are new since you installed.
-
-</details>
-
-<details>
-<summary><b>Uninstall</b></summary>
-<br>
-
-```bash
-npx skills remove --global
-```
-
-Then choose the skills to remove.
-
-</details>
-
-### Cursor and other tools
-
-The same CLI supports [many more tools](https://github.com/vercel-labs/skills/blob/main/docs/agents.md). Change the name after `--agent`:
-
-```bash
-npx skills add josefrancodev/stack --global --agent cursor
-```
-
-> [!TIP]
-> Pick one way to install for each tool, so that it doesn't find the same skill twice. The `skills` CLI sends anonymous usage data unless you set `DISABLE_TELEMETRY=1`.
+[How to use](docs/how-to-use.md) explains every command, with a diagram of its flow.
 
 ## What's inside
 
@@ -148,52 +85,7 @@ npx skills add josefrancodev/stack --global --agent cursor
 | [`agents/`](agents/) | Roles that work in their own context, such as a reviewer | Markdown, with only the fields that tools share |
 | [`templates/`](templates/) | Starting points for a new skill or agent | Markdown |
 
-To hand over a piece of work or a question, start with the `do` and `ask` commands.
-
-- [How to use](docs/how-to-use.md): the commands, with a diagram of the flow.
-- [What's inside](docs/whats-inside.md): every skill and agent with what it does, and the repository layout.
-
-## Use it from a clone
-
-Choose this if you want to edit the skills, or want the agents in OpenCode or Cursor. It links the clone into your home folder, so every edit is live.
-
-You need [Node.js](https://nodejs.org/) 24 or later and [pnpm](https://pnpm.io/). There is nothing else to install, except for `setup-file-structure`, which runs a script that needs [Python](https://www.python.org/) 3.8 or later.
-
-```bash
-git clone https://github.com/josefrancodev/stack.git
-cd stack
-pnpm run link
-```
-
-| What | Where it's linked | Who reads it |
-| :--- | :--- | :--- |
-| Skills | `~/.agents/skills` | Codex, Cursor, OpenCode |
-| Agents | `~/.config/opencode/agents` | OpenCode |
-| Agents | `~/.cursor/agents` | Cursor |
-
-Run it again when a skill or agent is added, renamed or removed. For Claude Code, install the plugin as above, with the path to the clone in place of `josefrancodev/stack`.
-
-### Preview and undo
-
-```bash
-pnpm run link --dry-run   # Show what would change
-pnpm run link --undo      # Remove every link to this clone
-```
-
-The script never replaces or removes a file that it didn't create.
-
-<details>
-<summary><b>Cursor doesn't find the skills?</b></summary>
-<br>
-
-Some users report that Cursor doesn't read `~/.agents/skills`. Link the skill into its own folder instead:
-
-```bash
-mkdir -p ~/.cursor/skills
-ln -s "$PWD/skills/<skill>" ~/.cursor/skills/<skill>
-```
-
-</details>
+[What's inside](docs/whats-inside.md) lists every skill and agent with what it does, and the repository layout.
 
 ## Contributing
 
