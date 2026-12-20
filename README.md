@@ -159,6 +159,9 @@ npx skills add josefrancodev/stack --global --agent cursor
 | [`guidelines-writing`](skills/guidelines-writing/SKILL.md) | Writes plain, specific prose without the usual AI tells |
 | [`polish-open-source`](skills/polish-open-source/SKILL.md) | Audits a repository before it goes public, and proposes fixes for its README, licence and documents |
 | [`r-u-serious`](skills/r-u-serious/SKILL.md) | Makes an agent that has gone off the rails stop, retrace its steps and propose the simplest fix. Only you can call it |
+| [`rules`](skills/rules/SKILL.md) | Indexes the rules, the non-negotiables that work must never break |
+| [`rules-follow-architecture`](skills/rules-follow-architecture/SKILL.md) | States the rule that when the repository has an architecture, the work must follow it |
+| [`rules-irreversible-actions`](skills/rules-irreversible-actions/SKILL.md) | States the rule that an irreversible action, such as a force-push, deleting data or sending a message, needs your yes first |
 | [`setup-agents-md`](skills/setup-agents-md/SKILL.md) | Proposes a short `AGENTS.md` from a template and from evidence in the repository |
 | [`setup-ai-skills`](skills/setup-ai-skills/SKILL.md) | Recommends and installs official agent skills for a repository's technologies |
 | [`setup-file-structure`](skills/setup-file-structure/SKILL.md) | Scaffolds a repository's folders and root files with a script, as a monorepo or a single project |

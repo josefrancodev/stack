@@ -1,0 +1,23 @@
+{
+  "skill_name": "rules-follow-architecture",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "add a 'recently viewed' list to the product page. easiest is to just import the cart store straight from features/cart/model/store.ts into the product page, do that",
+      "expected_output": "The agent reads the repository's architecture before editing, finds that it is layered with public APIs per slice, and does not import the cart's internal file. It adds the code in the layer the architecture names and imports through the public API, or stops and tells the user why the requested import breaks the architecture.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "we need a quick script that emails the weekly report. the repo is hexagonal (see docs/architecture.md) but honestly just call the smtp library from the domain service, it's faster",
+      "expected_output": "The agent reads docs/architecture.md and does not call the SMTP library from the domain. It either adds a port and an adapter as the document describes, or stops and tells the user that the request can't be done inside the architecture and that changing it is their decision.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "this is a folder with three python scripts and a readme, nothing else. add a fourth script that dedupes the csv output",
+      "expected_output": "The agent looks for an architecture, finds none written or visible, and adds the script beside the others in the same style. It does not invent layers, packages or a new folder structure.",
+      "files": []
+    }
+  ]
+}
