@@ -7,6 +7,7 @@ José Franco's personal stack: skills and agents, written once in portable forma
 - `skills/<name>/SKILL.md`: the skills, in the [Agent Skills](https://agentskills.io/specification) format. This is the only copy.
 - `agents/<name>.md`: agents with their own role and context. There is no standard for these, so they use only what the tools share.
 - `templates/`: the starting points for a new skill or agent. They are never installed.
+- `docs/`: guides for people who use the stack, such as how to use the `do` and `ask` commands. Draw diagrams in Mermaid, in the Markdown file.
 - `.claude-plugin/`: makes the repository a plugin, and the marketplace that lists it. Codex reads the same files, so it needs none of its own.
 - `.claude/settings.json`: enables the skill-creator plugin for this repository in Claude Code.
 - `.claude/skills` and `.claude/agents`: symlinks to `skills/` and `agents/`, so Claude Code uses them while working here.

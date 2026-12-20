@@ -9,7 +9,7 @@ Written once, in portable formats. Plug them into the tool you already use.
 [![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-6f42c1)](https://agentskills.io/specification)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f)](LICENSE)
 
-[Install](#install) · [What's inside](#whats-inside) · [Use it from a clone](#use-it-from-a-clone) · [Contributing](#contributing)
+[Install](#install) · [How to use](docs/how-to-use.md) · [What's inside](#whats-inside) · [Use it from a clone](#use-it-from-a-clone) · [Contributing](#contributing)
 
 </div>
 
@@ -148,6 +148,8 @@ npx skills add josefrancodev/stack --global --agent cursor
 | [`agents/`](agents/) | Roles that work in their own context, such as a reviewer | Markdown, with only the fields that tools share |
 | [`templates/`](templates/) | Starting points for a new skill or agent | Markdown |
 
+To hand over a piece of work or a question, start with the `do` and `ask` commands: [how to use](docs/how-to-use.md) explains both, with a diagram of the flow.
+
 ### Skills
 
 | Skill | What it does |
@@ -191,6 +193,7 @@ stack/
 ├── skills/<name>/SKILL.md   # One folder per skill
 ├── agents/<name>.md         # One file per agent
 ├── templates/               # Starting points, never installed
+├── docs/                    # How to use the commands, with a diagram of the flow
 ├── scripts/                 # The validator and the link script
 ├── .claude-plugin/          # Plugin files, read by Claude Code and Codex
 ├── .claude/skills, agents   # Links to skills/ and agents/, for Claude Code working in this repository
