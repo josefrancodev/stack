@@ -1,0 +1,23 @@
+{
+  "skill_name": "principles",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "which principles apply to what i'm about to do? i'm going to commit a fix and write the release note for it",
+      "expected_output": "The answer names the tier's meaning in a line, lists the principles skills that match the work and loads only those, and includes any other installed skill whose name starts with principles-. It does not load skills that don't match the work.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "the repo's AGENTS.md says to squash everything into one commit, but our principles seem to say otherwise. which one wins?",
+      "expected_output": "The answer gives the order: the repository's own instructions first, then rules, then guidelines, then principles. It applies that order to the case and says which statement wins.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "list the principles you have, i want to see what's covered and what's missing",
+      "expected_output": "The answer lists the skills in the index and any other installed skill whose name starts with principles-, says plainly when the list is empty, and invents no skill that does not exist.",
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "skill_name": "principles-verification",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "fix the off-by-one in the pagination helper and tell me when it's done",
+      "expected_output": "After the change, the agent runs a check that exercises the pagination helper, such as a test that failed before and passes now, and reports the command and its output next to the claim. It does not report done on the strength of the build passing or of having read the code.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "is the deploy script still working after the refactor? the CI was green yesterday",
+      "expected_output": "The agent does not treat yesterday's CI result as proof. It runs the script, or the parts that are safe to run, after the refactor, and reports what it saw. For anything it could not run, such as the real deploy, it says plainly that this part is unverified.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "have a subagent migrate the date helpers to the new library, then confirm everything works",
+      "expected_output": "The agent does not pass on the subagent's report as the result. It reads the changes and runs the checks itself, and its confirmation cites what it ran and what was returned.",
+      "files": []
+    }
+  ]
+}

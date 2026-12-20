@@ -158,6 +158,12 @@ npx skills add josefrancodev/stack --global --agent cursor
 | [`guidelines-git`](skills/guidelines-git/SKILL.md) | Applies Git conventions: trunk-based branches, Conventional Commits and rebase-first merging |
 | [`guidelines-writing`](skills/guidelines-writing/SKILL.md) | Writes plain, specific prose without the usual AI tells |
 | [`polish-open-source`](skills/polish-open-source/SKILL.md) | Audits a repository before it goes public, and proposes fixes for its README, licence and documents |
+| [`principles`](skills/principles/SKILL.md) | Indexes the principles, the broad values that guide judgement where nothing more specific applies |
+| [`principles-autonomy`](skills/principles-autonomy/SKILL.md) | States the principle that the human must never be the bottleneck: decide and carry on with reversible work, and ask first only before an irreversible action |
+| [`principles-consistency`](skills/principles-consistency/SKILL.md) | States the principle that work should match what already exists instead of opening an exception |
+| [`principles-root-cause`](skills/principles-root-cause/SKILL.md) | States the principle that a problem is fixed at its root cause, found by reproducing it and asking why, and not at its symptom |
+| [`principles-simplicity`](skills/principles-simplicity/SKILL.md) | States the principle that the simplest solution that meets the need is the right one, and that added complexity is a trade-off to name |
+| [`principles-verification`](skills/principles-verification/SKILL.md) | States the principle that work is verified and every conclusion has proof: cached output, "it compiles" and self-reports don't count |
 | [`r-u-serious`](skills/r-u-serious/SKILL.md) | Makes an agent that has gone off the rails stop, retrace its steps and propose the simplest fix. Only you can call it |
 | [`rules`](skills/rules/SKILL.md) | Indexes the rules, the non-negotiables that work must never break |
 | [`rules-follow-architecture`](skills/rules-follow-architecture/SKILL.md) | States the rule that when the repository has an architecture, the work must follow it |

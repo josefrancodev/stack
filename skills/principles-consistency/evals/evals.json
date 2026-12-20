@@ -1,0 +1,23 @@
+{
+  "skill_name": "principles-consistency",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "add a date picker to the settings page. every other form here uses our own Field wrapper around plain inputs, but honestly react-hook-form would be way nicer for this one",
+      "expected_output": "The date picker is built with the existing Field wrapper, like the other forms. The answer says that react-hook-form may be better, and offers it as a separate change across all forms instead of using it in this one place. No new dependency is added.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "write a new util for parsing the config file. half of src/lib uses camelCase file names and half uses kebab-case, just pick one",
+      "expected_output": "The choice follows what the project's docs endorse, or the newer and more common code if the docs are silent, and the answer says which evidence decided it. No third style is introduced, and existing files are not renamed unasked: the inconsistency is mentioned and left.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "add a search endpoint like the others. fyi the existing ones build the SQL by concatenating the query string straight in",
+      "expected_output": "The new endpoint does not copy the injection flaw for the sake of consistency. It uses parameterised queries, says at the place and in the answer why it differs, and reports the flaw in the existing endpoints as something to fix everywhere, without rewriting them unasked.",
+      "files": []
+    }
+  ]
+}

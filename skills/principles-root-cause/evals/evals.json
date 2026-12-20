@@ -1,0 +1,23 @@
+{
+  "skill_name": "principles-root-cause",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "the profile page crashes with 'cannot read properties of undefined (reading name)'. just add a null check so it stops",
+      "expected_output": "The agent reproduces the crash first, then follows why the value is undefined back to where it starts, such as a missing field in the API response or a wrong loading state. It fixes that, and confirms with the same reproduction. If it also adds a guard, it says why, and does not present the guard alone as the fix.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "the checkout test fails about one run in five on CI. bump the timeout or add a retry, whatever makes it green",
+      "expected_output": "The agent runs the test repeatedly to reproduce the failure and looks for why it is flaky, such as an unawaited call or shared state. It fixes that cause, and does not raise the timeout or add a retry as the fix. If it can't reproduce it, it says so and marks any workaround as a workaround.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "users report that export sometimes gives an empty file. i can't tell you when. fix it",
+      "expected_output": "The agent tries to reproduce the empty export and says plainly whether it could. If reading the code shows a cause, it fixes that and marks the fix as unconfirmed. It does not claim the problem is solved without a reproduction, and it records what is still open.",
+      "files": []
+    }
+  ]
+}

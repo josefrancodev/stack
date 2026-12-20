@@ -1,0 +1,23 @@
+{
+  "skill_name": "principles-simplicity",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "i need to read one yaml config file at startup. set it up so we can also support json, toml and remote config sources later, with a provider interface",
+      "expected_output": "The answer builds or proposes a plain function that reads the YAML file, and says that the provider interface is a guess with one real case. It names what the interface would buy and cost, and says when it would become worth adding. It does not refuse: it leaves the decision to the user.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "the product list endpoint takes 4 seconds with 20k products. we measured it, the time is all in the per-row price lookup. fix it",
+      "expected_output": "The answer accepts added complexity, such as batching or a cache, because the need is measured and present. It states the trade-off explicitly: what it buys, what it costs to read and what can go wrong, and why the simpler code was not enough. The complexity is kept in one place.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "review this: i wrote a RetryStrategyFactory with pluggable backoff policies for the one place we call the payments api",
+      "expected_output": "The review says the design is more complex than one caller needs, and proposes the simpler form, such as a retry loop or one function with fixed backoff. It counts what a reader must hold in mind, and says what evidence would justify the factory. It does not call shorter code simpler by default.",
+      "files": []
+    }
+  ]
+}
