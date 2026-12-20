@@ -1,5 +1,6 @@
-// Checks every skill against the Agent Skills specification, every agent against the fields that tools share,
-// the relative links in all Markdown files, and that the Claude Code manifests have no version.
+// Checks every skill against the Agent Skills specification, its test prompts and its place in its topic's index,
+// every agent against the fields that tools share, the relative links in all Markdown files,
+// and that the Claude Code manifests have no version.
 // Usage: pnpm run validate
 // Specification: https://agentskills.io/specification
 // Best practices: https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices
@@ -21,6 +22,8 @@ const SKILL_FIELDS = ["name", "description", "license", "compatibility", "metada
 const SKILL_TOOL_FIELDS = ["disable-model-invocation", "user-invocable"];
 const AGENT_FIELDS = ["name", "description", "mode"];
 const MAX_LINES = 500;
+/** With fewer test prompts, a comparison with and without the skill says little. */
+const MIN_EVALS = 3;
 /** skill-creator keeps its test runs in skills/<name>-workspace/, which Git ignores. */
 const WORKSPACE = /-workspace$/;
 
@@ -146,6 +149,35 @@ function checkAgent(name: string): void {
   if (text.replace(/^---\n[\s\S]*?\n---(?:\n|$)/, "").trim() === "") report(file, "has no prompt after the frontmatter");
 }
 
+/** Every skill keeps its test prompts in evals/evals.json, so a file anywhere else is easy to miss. */
+function checkEvals(name: string): void {
+  const folder = join(skillsFolder, name);
+  const misplaced = join(folder, "evals.json");
+  if (existsSync(misplaced)) report(misplaced, "belongs in evals/evals.json, like every other skill");
+
+  const file = join(folder, "evals", "evals.json");
+  if (!existsSync(file)) return;
+  let count = 0;
+  try {
+    const evals = JSON.parse(readFileSync(file, "utf8")).evals;
+    count = Array.isArray(evals) ? evals.length : 0;
+  } catch {
+    report(file, "is not valid JSON");
+    return;
+  }
+  if (count < MIN_EVALS) report(file, `needs at least ${MIN_EVALS} test prompts in "evals", not ${count}`);
+}
+
+/** A topic's index is how a flow finds the topic's skills, so a skill that it doesn't list is never loaded. */
+function checkIndexed(name: string, all: string[]): void {
+  const topic = all.find((other) => name.startsWith(`${other}-`));
+  if (topic === undefined) return;
+  const index = join(skillsFolder, topic, "SKILL.md");
+  if (existsSync(index) && !readFileSync(index, "utf8").includes(`\`${name}\``)) {
+    report(index, `doesn't list \`${name}\`, so add it to the index and say when to load it`);
+  }
+}
+
 /** The skill folder that a file belongs to, if any. */
 function skillOf(file: string): string | undefined {
   const [top, skill, ...rest] = relative(root, file).split(sep);
@@ -197,6 +229,8 @@ const agents = readdirSync(agentsFolder).filter((name) => name !== ".gitkeep");
 const documents = markdownFiles(root);
 
 skills.forEach((name) => checkSkill(join(skillsFolder, name, "SKILL.md"), name));
+skills.forEach(checkEvals);
+skills.forEach((name) => checkIndexed(name, skills));
 checkSkill(skillTemplate, "my-skill");
 agents.forEach(checkAgent);
 documents.forEach(checkLinks);
