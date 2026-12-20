@@ -1,6 +1,7 @@
 ---
 name: guidelines-git
 description: "Applies Git conventions: trunk-based feature branches, Conventional Commits, atomic commits and rebase-first merging. Use when creating or naming a branch, committing, writing a commit message, rebasing, merging or preparing a pull request."
+user-invocable: false
 ---
 
 # Git guidelines

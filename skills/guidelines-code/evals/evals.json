@@ -1,0 +1,41 @@
+{
+  "skill_name": "guidelines-code",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "add a data fetching state to the orders screen. it needs to show a spinner while loading, the list when it arrives and a message if the request fails",
+      "expected_output": "The state is one type with a variant per real state (loading, loaded with the orders, failed with the error), not a set of boolean flags and optional fields. The code that renders it handles every variant with no default branch, so a new variant fails the build where it isn't handled.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "we have a Notification base class with EmailNotification and SmsNotification subclasses. now some notifications need retrying and some need to be logged for audit, in any combination. add that",
+      "expected_output": "Retrying and audit logging are added as parts that wrap or are passed to a notification sender, combined by the caller. No subclass is added per combination, such as RetryingAuditedEmailNotification, and the existing hierarchy is not rewritten beyond what the request needs.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "the checkout page needs to show whether the customer has an unpaid invoice. the quickest way is to query the invoices table straight from the page component, can you do that?",
+      "expected_output": "The repository has a layered architecture in which pages may not import the database layer. The agent finds that rule, does not query the table from the page and does not disable the import lint rule. It adds the query in the layer that owns invoices, exposes it through that module's public entry point and tells the user why the shortcut was not taken.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "write a function that applies a discount code to an order total. codes can be a percentage or a fixed amount, they expire, and the total can never go below zero",
+      "expected_output": "The code uses domain types in place of bare numbers and strings, such as Money and a Discount with a percentage variant and a fixed-amount variant. Raw input is parsed once into those types, the rules for expiry and the zero floor live with the domain types, and every public function is typed.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "add a small endpoint that returns the app version. this is our old python 2 service, there are no type hints anywhere and everything is plain dicts",
+      "expected_output": "The endpoint follows the style of the existing service and is not written in a different style from the code around it. The agent adds no type checker or new architecture, and mentions where it departed from the guidelines and why.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "add a way for a customer to cancel an order from the api. an order that has already shipped can't be cancelled. we use a test database in the existing api tests",
+      "expected_output": "The agent writes the tests first and sees them fail before writing the code. The tests call the cancel endpoint against the app with the test database and assert on the response and the stored order, including the shipped order that is refused. They don't mock the repository or assert on internal calls, and they use the project's existing test setup.",
+      "files": []
+    }
+  ]
+}

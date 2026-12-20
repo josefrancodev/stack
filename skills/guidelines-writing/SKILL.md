@@ -1,6 +1,7 @@
 ---
 name: guidelines-writing
 description: "Writes prose that reads as written by a person: plain, specific and free of AI tells such as em dashes, emojis, \"not X, but Y\" contrasts, hype words and chat filler. Use when writing, drafting or editing any text for people: copy, docs, READMEs, emails, posts or messages."
+user-invocable: false
 ---
 
 # Writing guidelines
