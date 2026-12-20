@@ -10,9 +10,9 @@ Skills follow the [Agent Skills specification](https://agentskills.io/specificat
 
 1. Start with the skill-creator skill, and tell it to begin from `templates/skill/SKILL.md` and to save the skill in `skills/<name>/`. In Claude Code, this repository enables it. If it isn't loaded, install it from `/plugin`. If your tool doesn't have it, copy `templates/skill/` to `skills/<name>/` by hand.
 2. Name the folder in lowercase letters, digits and single hyphens, and set `name` to match. Say what the skill does (`reviewing-code`, `add-standard`), and avoid vague names such as `helper` or `utils`.
-3. Write the `description` in the third person: what the skill does, then "Use when…", with the words a user would type. Agents read only this when they decide whether to use the skill. Keep it to two sentences, under about 300 characters: every description is loaded into every session.
+3. Write the `description` in the third person: what the skill does, then "Use when…", with the words a user would type. Agents read only this when they decide whether to use the skill. Keep it to two sentences, under about 300 characters: every description is loaded into every session. A command that only the user may start has one sentence on what it does, then the same two as `ask`: "Use only when the user asks for it by name. Never use it on your own."
 4. Write the body, following the checklist below.
-5. Write at least three test prompts in the skill's `evals/evals.json`, and compare the results with and without the skill. skill-creator can write and run them. Its test runs go to `skills/<name>-workspace/`, which Git ignores.
+5. Write at least three test prompts in the skill's `evals/evals.json`, and compare the results with and without the skill. skill-creator can write and run them. Its test runs go to `skills/<name>-workspace/`, which Git ignores. If the skill changes the repository or acts on the session so far, test it with a subagent in its own worktree, and describe the earlier session in the subagent's brief, so that a test run can't edit your working copy.
 6. Run `pnpm run validate`.
 7. Try it in at least two tools. Claude Code finds it in `.claude/skills`, which points to `skills/`, when you work in this folder. OpenCode, Codex and Cursor look in `.agents/skills`, which points to `skills/`.
 
