@@ -12,6 +12,7 @@ Load only what matches the work, and any other installed skill whose name starts
 
 | When the work involves | Load |
 | :--- | :--- |
+| Choosing, installing, auditing or updating agent skills for a repository | `guidelines-ai-skills` |
 | Writing, designing, refactoring or reviewing code, in any language | `guidelines-code` |
 | Branches, commits, commit messages, rebasing, merging or pull requests | `guidelines-git` |
 | Any text for people: docs, READMEs, comments, messages, copy | `guidelines-writing` |

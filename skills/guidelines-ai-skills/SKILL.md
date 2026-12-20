@@ -1,13 +1,14 @@
 ---
-name: setup-ai-skills
-description: "Recommends and installs agent skills for a repository: official first-party skills for its technologies, plus a few curated community ones, each confirmed by the user. Use when asked to set up, add, audit or update AI skills for a project."
+name: guidelines-ai-skills
+description: "Applies the guidelines for choosing and installing agent skills in a repository: official first-party skills for its technologies, plus a few curated community ones, each confirmed by the user. Use when setting up, adding, auditing or updating AI skills for a project."
+user-invocable: false
 ---
 
-# Set up AI skills
+# AI skills guidelines
 
 Give a repository the skills that help agents follow its technologies' best practices. Recommend little, recommend only what is trustworthy, and install nothing without a clear yes.
 
-A skill runs with the agent's permissions and shapes every later session, so each one is a dependency to choose with care. That is why this skill is conservative: official sources first, clear evidence only, and the user decides.
+A skill runs with the agent's permissions and shapes every later session, so each one is a dependency to choose with care. That is why these guidelines are conservative: official sources first, clear evidence only, and the user decides.
 
 ## Workflow
 

@@ -156,6 +156,7 @@ npx skills add josefrancodev/stack --global --agent cursor
 | [`architecture-icm`](skills/architecture-icm/SKILL.md) | Structures a simple AI workflow as a folder of numbered stages that a person reviews |
 | [`branding-jf`](skills/branding-jf/SKILL.md) | Applies my brand and design system to anything built for a josefranco.dev site |
 | [`guidelines`](skills/guidelines/SKILL.md) | Indexes the guidelines, the consistent practices, and says which `guidelines-*` skill to load for the work |
+| [`guidelines-ai-skills`](skills/guidelines-ai-skills/SKILL.md) | Applies the guidelines for choosing and installing agent skills: official ones for a repository's technologies first, each confirmed by you |
 | [`guidelines-code`](skills/guidelines-code/SKILL.md) | Applies coding guidelines that hold in any language, one file per guideline, and says which to read for the code in hand |
 | [`guidelines-git`](skills/guidelines-git/SKILL.md) | Applies Git conventions: trunk-based branches, Conventional Commits and rebase-first merging |
 | [`guidelines-writing`](skills/guidelines-writing/SKILL.md) | Writes plain, specific prose without the usual AI tells |
@@ -171,7 +172,6 @@ npx skills add josefrancodev/stack --global --agent cursor
 | [`rules-follow-architecture`](skills/rules-follow-architecture/SKILL.md) | States the rule that when the repository has an architecture, the work must follow it |
 | [`rules-irreversible-actions`](skills/rules-irreversible-actions/SKILL.md) | States the rule that an irreversible action, such as a force-push, deleting data or sending a message, needs your yes first |
 | [`setup-agents-md`](skills/setup-agents-md/SKILL.md) | Proposes a short `AGENTS.md` from a template and from evidence in the repository |
-| [`setup-ai-skills`](skills/setup-ai-skills/SKILL.md) | Recommends and installs official agent skills for a repository's technologies |
 | [`setup-file-structure`](skills/setup-file-structure/SKILL.md) | Scaffolds a repository's folders and root files with a script, as a monorepo or a single project |
 
 ### Agents
