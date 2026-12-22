@@ -10,7 +10,7 @@ How to install, update and remove jfstack in [Codex](#codex), [OpenCode](#openco
 Run these in your terminal:
 
 ```bash
-codex plugin marketplace add josefrancodev/stack
+codex plugin marketplace add josefrancodev/skills
 codex plugin add jfstack@josefrancodev
 ```
 
@@ -44,7 +44,7 @@ codex plugin marketplace remove josefrancodev
 Use the [`skills` CLI](https://github.com/vercel-labs/skills):
 
 ```bash
-npx skills add josefrancodev/stack --global --agent opencode
+npx skills add josefrancodev/skills --global --agent opencode
 ```
 
 This installs the skills for all your projects. Leave out `--global` to install them only in the current one. For the agents too, [use a clone](#from-a-clone).
@@ -78,7 +78,7 @@ Then choose the skills to remove.
 The same CLI supports [many more tools](https://github.com/vercel-labs/skills/blob/main/docs/agents.md). Change the name after `--agent`:
 
 ```bash
-npx skills add josefrancodev/stack --global --agent cursor
+npx skills add josefrancodev/skills --global --agent cursor
 ```
 
 ## From a clone
@@ -88,8 +88,8 @@ Choose this if you want to edit the skills, or want the agents in OpenCode or Cu
 You need [Node.js](https://nodejs.org/) 24 or later and [pnpm](https://pnpm.io/). There is nothing else to install, except for `setup-file-structure`, which runs a script that needs [Python](https://www.python.org/) 3.8 or later.
 
 ```bash
-git clone https://github.com/josefrancodev/stack.git
-cd stack
+git clone https://github.com/josefrancodev/skills.git
+cd skills
 pnpm run link
 ```
 
@@ -99,7 +99,7 @@ pnpm run link
 | Agents | `~/.config/opencode/agents` | OpenCode |
 | Agents | `~/.cursor/agents` | Cursor |
 
-Run it again when a skill or agent is added, renamed or removed. For Claude Code, install the plugin as in [the README](../README.md#claude-code), with the path to the clone in place of `josefrancodev/stack`.
+Run it again when a skill or agent is added, renamed or removed. For Claude Code, install the plugin as in [the README](../README.md#claude-code), with the path to the clone in place of `josefrancodev/skills`.
 
 ### Preview and undo
 

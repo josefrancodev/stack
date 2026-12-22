@@ -5,7 +5,7 @@
 **The skills and agents I give to my coding agents.**<br>
 Written once, in portable formats. Plug them into the tool you already use.
 
-[![CI](https://github.com/josefrancodev/stack/actions/workflows/ci.yml/badge.svg)](https://github.com/josefrancodev/stack/actions/workflows/ci.yml)
+[![CI](https://github.com/josefrancodev/skills/actions/workflows/ci.yml/badge.svg)](https://github.com/josefrancodev/skills/actions/workflows/ci.yml)
 [![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-6f42c1)](https://agentskills.io/specification)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f)](LICENSE)
 
@@ -30,7 +30,7 @@ Written once, in portable formats. Plug them into the tool you already use.
 Run these inside Claude Code:
 
 ```text
-/plugin marketplace add josefrancodev/stack
+/plugin marketplace add josefrancodev/skills
 /plugin install jfstack@josefrancodev
 ```
 

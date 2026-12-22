@@ -40,7 +40,7 @@ Every skill and agent in jfstack, with what it does. To hand over work, start wi
 ## Repository layout
 
 ```text
-stack/
+skills/
 ├── skills/<name>/SKILL.md   # One folder per skill
 ├── agents/<name>.md         # One file per agent
 ├── templates/               # Starting points, never installed
